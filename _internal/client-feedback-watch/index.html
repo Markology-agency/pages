@@ -1,308 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Client Feedback Watch</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --c-bg:#FFFFFF;--c-bg-alt:#F8FAFC;--c-bg-dark:#0F172A;--c-bg-dark-alt:#1E293B;
-  --c-text:#0F172A;--c-text-muted:#64748B;--c-text-light:#94A3B8;
-  --c-text-on-dark:#F8FAFC;--c-text-on-dark-muted:#CBD5E1;
-  --c-border:#E2E8F0;--c-border-dark:#334155;
-  --c-accent:#0F766E;--c-accent-light:#14B8A6;--c-accent-bg:#F0FDFA;
-  --c-good:#16A34A;--c-good-bg:#F0FDF4;
-  --c-warn:#D97706;--c-warn-bg:#FFFBEB;
-  --c-bad:#DC2626;--c-bad-bg:#FEF2F2;
-  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --max-w:1200px;--radius:10px;--radius-sm:6px;
-  --shadow-sm:0 1px 2px rgba(15,23,42,0.04);--shadow-md:0 4px 12px rgba(15,23,42,0.06)
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--c-text);background:var(--c-bg);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{margin:0 0 12px;font-weight:600;letter-spacing:-0.01em}
-h1{font-size:32px;line-height:1.15}
-h2{font-size:22px;line-height:1.2}
-h3{font-size:17px}
-p{margin:0 0 12px}
-a{color:var(--c-accent);text-decoration:none}
-a:hover{text-decoration:underline}
-strong{font-weight:600}
-
-.wrap{max-width:var(--max-w);margin:0 auto;padding:0 24px}
-
-.hero{padding:48px 0 36px;border-bottom:1px solid var(--c-border);background:var(--c-bg-dark)}
-.hero-label{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--c-accent-light);margin-bottom:10px}
-.hero-title{font-size:32px;line-height:1.1;margin-bottom:8px;color:var(--c-text-on-dark)}
-.hero-title em{font-style:normal;color:var(--c-accent-light)}
-.hero-sub{font-size:13px;color:var(--c-text-on-dark-muted);margin-bottom:0}
-
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:28px 0}
-.kpi-tile{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow-sm)}
-.kpi-label{font-size:11px;font-weight:600;color:var(--c-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}
-.kpi-value{font-size:28px;font-weight:700;letter-spacing:-0.02em;color:var(--c-text);line-height:1.1}
-.kpi-sub{font-size:11px;color:var(--c-text-muted);margin-top:4px}
-.kpi-value.bad{color:var(--c-bad)}
-.kpi-value.warn{color:var(--c-warn)}
-.kpi-value.good{color:var(--c-good)}
-.kpi-value.neutral{color:var(--c-text-muted)}
-
-.section-heading{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--c-text-muted);margin:28px 0 14px;padding-top:8px;border-top:1px solid var(--c-border)}
-
-.client-card{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);margin-bottom:14px}
-.client-card-header{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--c-border)}
-.client-card-header.red{border-left:4px solid var(--c-bad)}
-.client-card-header.yellow{border-left:4px solid var(--c-warn)}
-.client-card-header.green{border-left:4px solid var(--c-good)}
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Client Feedback Watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>:root{--c-bg:#FFFFFF;--c-bg-alt:#F8FAFC;--c-bg-dark:#0F172A;--c-bg-dark-alt:#1E293B;--c-text:#0F172A;--c-text-muted:#64748B;--c-text-light:#94A3B8;--c-text-on-dark:#F8FAFC;--c-text-on-dark-muted:#CBD5E1;--c-border:#E2E8F0;--c-border-dark:#334155;--c-accent:#0F766E;--c-accent-light:#14B8A6;--c-accent-bg:#F0FDFA;--c-good:#16A34A;--c-good-bg:#F0FDF4;--c-warn:#F59E0B;--c-warn-bg:#FFFBEB;--c-bad:#DC2626;--c-bad-bg:#FEF2F2;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--max-w:1200px;--radius:10px;--radius-sm:6px;--shadow-sm:0 1px 2px rgba(15,23,42,0.04);--shadow-md:0 4px 12px rgba(15,23,42,0.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--c-text);background:var(--c-bg);-webkit-font-smoothing:antialiased}h1,h2,h3,h4{margin:0 0 12px;font-weight:600;letter-spacing:-0.01em}h1{font-size:36px;line-height:1.15}h2{font-size:26px;line-height:1.2}h3{font-size:18px}h4{font-size:15px}p{margin:0 0 12px}a{color:var(--c-accent);text-decoration:none}a:hover{text-decoration:underline}strong{font-weight:600}
+.topnav{position:sticky;top:0;z-index:100;background:var(--c-bg);border-bottom:1px solid var(--c-border);padding:0 28px}.topnav-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}.brand-mark{font-weight:700;font-size:18px;letter-spacing:-0.02em;color:var(--c-text)}
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 28px}
+.hero{padding:56px 0 40px;border-bottom:1px solid var(--c-border);background:var(--c-bg-dark)}.hero-label{font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--c-accent-light);margin-bottom:10px}.hero-title{font-size:36px;line-height:1.1;margin-bottom:8px;color:var(--c-text-on-dark)}.hero-title em{font-style:normal;color:var(--c-accent-light)}.hero-sub{font-size:14px;color:var(--c-text-on-dark-muted);margin-bottom:0}
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;padding:32px 0}.kpi-tile{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow-sm)}.kpi-label{font-size:11px;font-weight:600;color:var(--c-text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:6px}.kpi-value{font-size:26px;font-weight:700;letter-spacing:-0.02em;color:var(--c-text);line-height:1.1}.kpi-sub{font-size:12px;color:var(--c-text-muted);margin-top:4px}.kpi-value.good{color:var(--c-good)}.kpi-value.warn{color:var(--c-warn)}.kpi-value.bad{color:var(--c-bad)}
+.section-header{padding:24px 0 8px;border-bottom:1px solid var(--c-border);margin-bottom:20px}.section-title{font-size:20px;font-weight:600}
+.client-grid{display:flex;flex-direction:column;gap:20px;padding:28px 0}
+.client-card{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.client-card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--c-border)}
+.client-card-header.green{border-left:4px solid var(--c-good)}.client-card-header.yellow{border-left:4px solid var(--c-warn)}.client-card-header.red{border-left:4px solid var(--c-bad)}
 .client-name{font-size:16px;font-weight:600;margin:0}
-.client-card-body{padding:14px 20px 6px}
-
-.stat-mini{font-size:12px;color:var(--c-text-muted)}
-.traffic-light{display:inline-block;padding:3px 10px;border-radius:4px;font-size:11px;font-weight:700;letter-spacing:0.04em}
-.traffic-light.red{background:var(--c-bad-bg);color:var(--c-bad)}
-.traffic-light.yellow{background:var(--c-warn-bg);color:var(--c-warn)}
-.traffic-light.green{background:var(--c-good-bg);color:var(--c-good)}
-
-.table-wrap{overflow-x:auto;border:1px solid var(--c-border);border-radius:var(--radius-sm);margin-bottom:8px}
-table.data-table{width:100%;border-collapse:collapse;font-size:12px}
-.data-table thead{background:var(--c-bg-dark);color:var(--c-text-on-dark)}
-.data-table th{padding:8px 12px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap}
-.data-table td{padding:9px 12px;border-top:1px solid var(--c-border);vertical-align:top}
-.data-table tbody tr:hover{background:var(--c-bg-alt)}
-.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.flag-urgent{color:var(--c-bad);font-weight:700}
-.flag-warn{color:var(--c-warn);font-weight:700}
-.task-name-cell{max-width:420px}
-.comment-excerpt{display:block;font-size:11px;color:var(--c-text-muted);margin-top:3px;line-height:1.4;font-style:italic;white-space:normal}
-
-.type-pill{display:inline-block;padding:2px 7px;border-radius:3px;font-size:10px;font-weight:600;background:var(--c-bg-alt);color:var(--c-text-muted);letter-spacing:0.02em;white-space:nowrap}
-
-.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
-.badge-urgent{background:var(--c-bad-bg);color:var(--c-bad)}
-.badge-warning{background:var(--c-warn-bg);color:var(--c-warn)}
-.badge-new{background:var(--c-good-bg);color:var(--c-good)}
-
+.traffic-light{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase}
+.traffic-light.green{background:var(--c-good-bg);color:var(--c-good)}.traffic-light.yellow{background:var(--c-warn-bg);color:var(--c-warn)}.traffic-light.red{background:var(--c-bad-bg);color:var(--c-bad)}
+.client-card-body{padding:16px 20px}
+.table-wrap{overflow-x:auto;border:1px solid var(--c-border);border-radius:var(--radius-sm);margin-bottom:0}
+table.data-table{width:100%;border-collapse:collapse;font-size:12px}.data-table thead{background:var(--c-bg-dark);color:var(--c-text-on-dark)}.data-table th{padding:9px 12px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.04em;white-space:nowrap}.data-table td{padding:9px 12px;border-top:1px solid var(--c-border);vertical-align:top}.data-table tbody tr:hover{background:var(--c-bg-alt)}.flag-cell{color:var(--c-bad);font-weight:600}.flag-warn{color:var(--c-warn);font-weight:600}
+.excerpt-row td{background:var(--c-bg-alt);font-size:11px;color:var(--c-text-muted);padding:5px 12px 8px;border-top:none;font-style:italic}
+.type-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;background:var(--c-bg-alt);color:var(--c-text-muted);letter-spacing:0.03em}
 .footer{padding:24px 0;text-align:center;font-size:12px;color:var(--c-text-muted);border-top:1px solid var(--c-border);margin-top:20px}
-@media(max-width:600px){
-  .kpi-grid{grid-template-columns:repeat(2,1fr)}
-  .client-card-header{flex-direction:column;align-items:flex-start;gap:8px}
-  .hero-title{font-size:24px}
-}
-</style>
+@media(max-width:768px){h1,.hero-title{font-size:26px}.wrap{padding:0 16px}.kpi-grid{grid-template-columns:1fr 1fr}.data-table th,.data-table td{padding:7px 8px}}</style>
 </head>
 <body>
-
-<div class="hero">
-  <div class="wrap">
-    <div class="hero-label">Markology Agency — Internal</div>
-    <h1 class="hero-title">Client Feedback <em>Watch</em></h1>
-    <p class="hero-sub">Unactioned revision requests across all client boards &nbsp;&bull;&nbsp; Updated 2026-12-07 22:00 UTC</p>
-  </div>
-</div>
-
+<nav class="topnav"><div class="topnav-inner"><div class="brand-mark">Markology</div><span style="font-size:13px;color:var(--c-text-muted)">Client Feedback Watch &mdash; December 8, 2026</span></div></nav>
+<section class="hero"><div class="wrap"><div class="hero-label">Markology Agency</div><h1 class="hero-title">Client Feedback <em>Watch</em></h1><p class="hero-sub">December 8, 2026 &nbsp;&bull;&nbsp; Updated 2026-12-08 22:00 UTC &nbsp;&bull;&nbsp; 188 tasks flagged &nbsp;&bull;&nbsp; 27 clients</p></div></section>
 <div class="wrap">
-
   <div class="kpi-grid">
-    <div class="kpi-tile">
-      <div class="kpi-label">Urgent (&gt;7d stale)</div>
-      <div class="kpi-value bad">86</div>
-      <div class="kpi-sub">tasks needing immediate action</div>
-    </div>
-    <div class="kpi-tile">
-      <div class="kpi-label">Warning (3–7d)</div>
-      <div class="kpi-value warn">7</div>
-      <div class="kpi-sub">tasks approaching stale</div>
-    </div>
-    <div class="kpi-tile">
-      <div class="kpi-label">New (&lt;3d)</div>
-      <div class="kpi-value good">7</div>
-      <div class="kpi-sub">recently flagged</div>
-    </div>
-    <div class="kpi-tile">
-      <div class="kpi-label">Ghost Comments</div>
-      <div class="kpi-value neutral">0</div>
-      <div class="kpi-sub">unanswered client comments</div>
-    </div>
-    <div class="kpi-tile">
-      <div class="kpi-label">Clients Flagged</div>
-      <div class="kpi-value bad">23</div>
-      <div class="kpi-sub">of 25 total with tasks</div>
-    </div>
-    <div class="kpi-tile">
-      <div class="kpi-label">Total Tasks</div>
-      <div class="kpi-value">100</div>
-      <div class="kpi-sub">with Edits Needed status</div>
-    </div>
+    <div class="kpi-tile"><div class="kpi-label">Urgent (&gt;7d)</div><div class="kpi-value bad">158</div><div class="kpi-sub">Stale over 7 days</div></div>
+    <div class="kpi-tile"><div class="kpi-label">Warning (3–7d)</div><div class="kpi-value warn">15</div><div class="kpi-sub">3–7 days stale</div></div>
+    <div class="kpi-tile"><div class="kpi-label">New (&lt;3d)</div><div class="kpi-value good">15</div><div class="kpi-sub">Under 3 days</div></div>
+    <div class="kpi-tile"><div class="kpi-label">Ghost Comments</div><div class="kpi-value">0</div><div class="kpi-sub">Client comment unanswered</div></div>
+    <div class="kpi-tile"><div class="kpi-label">Clients Flagged</div><div class="kpi-value bad">27</div><div class="kpi-sub">With at least 1 open item</div></div>
   </div>
-
-  <div class="section-heading">Client Boards — Sorted by Urgency</div>
-
-  
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Unknown / Internal</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>19</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217997093966010" target="_blank">Internal Review of blog: How Electrical Contractors Should Plan for Q3</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-09-15</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214865760256535" target="_blank">3. Add NitroPack plugin (national / slow sites only)</a><br><span class="comment-excerpt">Full instructions: https://app.asana.com/1/1195948299032337/task/1214865765793678
+  <div class="section-header"><div class="section-title">Client Revision Queue &mdash; sorted by urgency</div></div>
+  <div class="client-grid"><div class="client-card"><div class="client-card-header red"><span class="client-name">Unknown / Internal</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">65 urgent, 3 warning</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1217997093966010" target="_blank">Internal Review of blog: How Electrical Contractors Should Plan for Q3</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-09-15</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1214865760256535" target="_blank">3. Add NitroPack plugin (national / slow sites only)</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-05-24</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Full instructions: https://app.asana.com/1/1195948299032337/task/1214865765793678
 
 NATIONAL CLIENT — install NitroPack.
 
 ---
 Client edit request (Vita A, 2026-05-26):
-Hi https://ap</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-24</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+Hi https://app.asana.com/1/119594</td></tr><tr><td><a href="https://app.asana.com/0/0/1214865766488393" target="_blank">1. Upload Rank Math Pro</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-05-24</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Full instructions: https://app.asana.com/1/1195948299032337/task/1214865754382749
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214865766488393" target="_blank">1. Upload Rank Math Pro</a><br><span class="comment-excerpt">Full instructions: https://app.asana.com/1/1195948299032337/task/1214865754382749
-
-Install Rank Math Pro on sas-acct.com WordPress site. License + plugin zip in LastPass: 'Markolog</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-24</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270528284938" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270561258139" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270640044274" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270640077169" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270640086541" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270676114894" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1211791572331424" target="_blank">Video Cut #1 Development</a><br><span class="comment-excerpt">Blocked: the &quot;no longer blocked&quot; comment did not include the Google Drive link to KB Financial raw video footage. Please share the Drive link so editing can begin in CapCut.
+Install Rank Math Pro on sas-acct.com WordPress site. License + plugin zip in LastPass: 'Markology - Rank Math Pro'.
+</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270528284938" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-22</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270561258139" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-15</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270640044274" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-15</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270640077169" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-15</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270640086541" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-22</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270676114894" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-22</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1213140294996023" target="_blank">Review Webinar Outline: Buying vs. Building Webinar</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1vO6Yt6c8n9szS9XxfWvuiNaQZ4PoU8gRWzi-3h4-mpE/edit?usp=sharing</td></tr><tr><td><a href="https://app.asana.com/0/0/1212706408175261" target="_blank">Internal review of blog in platform</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-04-10</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1212426844300359" target="_blank">Implement Posts </a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-04-29</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219546113220193" target="_blank">Published with Link - Ready for Content Calendar</a></td><td class="flag-cell">54d</td><td>Unassigned</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1214287296966405" target="_blank">Video: TBD - May</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-05-29</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we need the May video topic and the link to the raw footage or Canva deck before we can edit this video.</td></tr><tr><td><a href="https://app.asana.com/0/0/1219802446937239" target="_blank">Published with Link - Ready for Content Calendar</a></td><td class="flag-cell">46d</td><td>Unassigned</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951656521537" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951456770619" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951656388808" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951331490314" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951526791807" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951456501904" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951526740306" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951526674339" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951656030862" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951330995737" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951456000293" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951307391268" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951655811764" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951307430206" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951330803379" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951307378720" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951455736996" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1219951273875428" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">42d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1212147421479762" target="_blank">Input blog post into website</a></td><td class="flag-cell">42d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">
+---
+Client edit request (?, 2025-11-28):\\nThis is ready for approval
 
 ---
-C</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-04-29</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+Client edit request (?, 2025-11-28):\\nThis is ready for approval
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1211833925462776" target="_blank">Create [MONTH] Google Ads Campaign</a><br><span class="comment-excerpt">Cannot execute: no client resolved. Checked: (1) client_slug from dispatcher context = null, (2) Client custom field = empty, (3) task notes = empty, (4) task name = generic templa</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1211462349826120" target="_blank">Write blog post: End of Year Checklist for S-Corp Owners </a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2025-10-20</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214287296966405" target="_blank">Video: TBD - May</a><br><span class="comment-excerpt">Blocked: we need the May video topic and the link to the raw footage or Canva deck before we can edit this video.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-29</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216139649963399" target="_blank">Create social posts to promote blog: Restaurant Insurance Cost (GL, Wo</a><br><span class="comment-excerpt">U-Nique Accounting has Posts Per Week = NONE (social cadence paused). No Social Cal project configured (client_social_cal_project_gid is null). Cannot create social posts without: </span></td>
-          <td class="flag-urgent num">30d</td>
-          <td>Markology Social Team</td>
-          <td>2026-08-18</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213532424419760" target="_blank">Write Blog: What Is the Cost of Hiring a Therapist in a Group Practice</a></td>
-          <td class="flag-urgent num">11d</td>
-          <td>writing@markology.io</td>
-          <td>2026-05-13</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1209839358159149" target="_blank">SEO Blog Post: Part 3: Themes</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1DCcdXyT-L6A5OHIrndmKSHvQl5wkDmHKEo6-KOLPZ7E/edit?usp=sharing
+---
+Client edit request (?, 2025-11-28):\\nThis is ready </td></tr><tr><td><a href="https://app.asana.com/0/0/1216139649963399" target="_blank">Create social posts to promote blog: Restaurant Insurance Cost (GL, Wo</a></td><td class="flag-cell">32d</td><td>Markology Social Team</td><td>2026-08-18</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">U-Nique Accounting has Posts Per Week = NONE (social cadence paused). No Social Cal project configured (client_social_cal_project_gid is null). Cannot create social posts without: (1) confirmation tha</td></tr><tr><td><a href="https://app.asana.com/0/0/1213532424419760" target="_blank">Write Blog: What Is the Cost of Hiring a Therapist in a Group Practice</a></td><td class="flag-cell">13d</td><td>writing@markology.io</td><td>2026-05-13</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1211833925325241" target="_blank">Client review of blog post:</a></td><td class="flag-cell">13d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1211833924983802" target="_blank">Create social posts to promote blog</a></td><td class="flag-cell">13d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1212258361119954" target="_blank">Post social posts about blog</a></td><td class="flag-cell">13d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1211817872798604" target="_blank">Client review of blog post: 3 Times to Choose QuickBooks Over Xero In </a></td><td class="flag-cell">13d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1v5hKgrtIUCp0dJ2zjWXWo2D4-mgaOwutSlQc8wLN5YY/edit?tab=t.0</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953891452374" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953913412415" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220954105627038" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220954112913220" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220954112904512" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953913225758" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220954105577046" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953897580761" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953897436663" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953836550745" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220969507879556" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953891039097" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220969507844013" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953897336062" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220969507857600" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220954105309838" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953836519438" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220953897344905" target="_blank">Internal Review of Videos</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1209839358159149" target="_blank">SEO Blog Post: Part 3: Themes</a></td><td class="flag-cell">8d</td><td>writing@markology.io</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1DCcdXyT-L6A5OHIrndmKSHvQl5wkDmHKEo6-KOLPZ7E/edit?usp=sharing
 
 ---
 Client edit request (Eric Killian, 2025-05-19):
-I think this</span></td>
-          <td class="flag-warn num">6d</td>
-          <td>writing@markology.io</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217105671838866" target="_blank">Input blog post into website: How To Plan For Cash Flow Swings In Your</a><br><span class="comment-excerpt">---
+I think this link is the wrong l</td></tr><tr><td><a href="https://app.asana.com/0/0/1212665844366538" target="_blank">Internal review of blog in platform</a></td><td class="flag-cell">8d</td><td>Erin Cowan</td><td>2026-10-23</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: the post is live and reads correctly, but it is set to noindex, so we need to switch it to index in WordPress before Google can list it.</td></tr><tr><td><a href="https://app.asana.com/0/0/1211462002684310" target="_blank">Internal Review: Video Cut #2</a></td><td class="flag-cell">8d</td><td>Markology Support Team</td><td>2026-11-08</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1211539491278363" target="_blank">Round 1 Changes</a></td><td class="flag-cell">8d</td><td>Markology Support Team</td><td>2026-11-08</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1211777128701336" target="_blank">Round 1 Changes</a></td><td class="flag-cell">8d</td><td>Markology Support Team</td><td>2026-11-08</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1211791572376004" target="_blank">Internal Review of bitesized social videos</a></td><td class="flag-cell">8d</td><td>Markology Support Team</td><td>2026-11-08</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1211791720481131" target="_blank">Internal Review: Video Cut #2</a></td><td class="flag-cell">8d</td><td>Markology Support Team</td><td>2026-11-07</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1217105671838866" target="_blank">Input blog post into website: How To Plan For Cash Flow Swings In Your</a></td><td class="flag-warn">5d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">---
 Client edit request (Karen, 2026-08-04):
 no link posted
 
@@ -312,30 +73,14 @@ no link posted
 
 ---
 Client edit request (Karen, 2026-12-03):
-no link poste</span></td>
-          <td class="flag-warn num">3d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217105673080216" target="_blank">Internal Review of blog: S-Corp Election for Electrical Contractors: S</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1V1VyztHLOY3ZDe4d4OAvS5UzcqmVTw9QbZmaQrBmltQ/edit
+no link posted</td></tr><tr><td><a href="https://app.asana.com/0/0/1217105673080216" target="_blank">Internal Review of blog: S-Corp Election for Electrical Contractors: S</a></td><td class="flag-warn">5d</td><td>writing@markology.io</td><td>2026-08-16</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1V1VyztHLOY3ZDe4d4OAvS5UzcqmVTw9QbZmaQrBmltQ/edit
 
 ---
 Client edit request (Karen, 2026-08-05):
 no blog link
 
 ---
-Client edit r</span></td>
-          <td class="flag-warn num">3d</td>
-          <td>writing@markology.io</td>
-          <td>2026-08-16</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217105514949886" target="_blank">Input blog post into website: Job Costing for Plumbing Businesses: How</a><br><span class="comment-excerpt">---
+Client edit request (Karen, 2026-</td></tr><tr><td><a href="https://app.asana.com/0/0/1217105514949886" target="_blank">Input blog post into website: Job Costing for Plumbing Businesses: How</a></td><td class="flag-warn">5d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">---
 Client edit request (Karen, 2026-08-04):
 no link posted
 
@@ -345,1216 +90,162 @@ no link posted
 
 ---
 Client edit request (Karen, 2026-12-03):
-no link poste</span></td>
-          <td class="flag-warn num">3d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+no link posted</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Specialized Accounting Services (SAS)</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">11 urgent, 3 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1216139830500704" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-07-07</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1216139649986358" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-07-21</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1216139851596917" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-07-14</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1211595833330478" target="_blank">SEO Blog Post: What Is The Best Accounting Software for Multiple Locat</a></td><td class="flag-cell">48d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">https://docs.google.com/document/d/1AaaVD9vRgEYkN6JHIHa-sKV4d-UE3tVIth24asce3-Y/edit?tab=t.0</td></tr><tr><td><a href="https://app.asana.com/0/0/1216139830471768" target="_blank">A/B Manage Google Ads Campaign</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-07-13</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we can't run the A/B ad test until your Google Ads account is linked to our manager account.</td></tr><tr><td><a href="https://app.asana.com/0/0/1216139649986349" target="_blank">A/B Manage Google Ads Campaign</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-07-20</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we can't run the A/B ad test until your Google Ads account is linked to our manager account.</td></tr><tr><td><a href="https://app.asana.com/0/0/1216449485839456" target="_blank">SEO - SAS - On-page brand + hygiene cleanup (retire 'SAS CPAs' brand i</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-07-17</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we need new WordPress access to sas-acct.com before we can update the page titles and fix the double headings.</td></tr><tr><td><a href="https://app.asana.com/0/0/1216139844088889" target="_blank">A/B Manage Google Ads Campaign</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-07-27</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we can't run the A/B ad test until your Google Ads account is linked to our manager account.</td></tr><tr><td><a href="https://app.asana.com/0/0/1216464530232765" target="_blank">SEO - SAS - Build real structured-data graph (AccountingService/LocalB</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-07-17</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we need new WordPress access to sas-acct.com and your street address and ZIP before we can add the business schema.</td></tr><tr><td><a href="https://app.asana.com/0/0/1214363926195930" target="_blank">Design new business cards: images 1 and 2 from Canva, client-specified</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-05-01</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: please confirm the team names and titles for the new business cards so we can build a card for each person.</td></tr><tr><td><a href="https://app.asana.com/0/0/1213620992882976" target="_blank">New Business Card Designs with new domain</a></td><td class="flag-cell">47d</td><td>Michael Sommers</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://www.canva.com/design/DAHFBrypIHI/utveE7GBGc06G3pdhbreWQ/edit?utm_content=DAHFBrypIHI&amp;utm_campaign=designshare&amp;utm_medium=link2&amp;utm_source=sharebutton</td></tr><tr><td><a href="https://app.asana.com/0/0/1217697334922269" target="_blank">SAS: Fix Google listing spelling of Specializes and remove CPAs design</a></td><td class="">1d</td><td>Markology Support Team</td><td>2026-12-07</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: the website changes are done, and the Google profile spelling fix and removal of &quot;CPAs&quot; still need to be saved in the profile itself.
 
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Keen Capital</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>11</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213814765843279" target="_blank">Review animated video before next step</a><br><span class="comment-excerpt">https://drive.google.com/file/d/1KswzhbFJfFVv3yvZkRmSK0QcDNYEOKA6/view?usp=sharing
+--------------------
+Blocked: The website is c</td></tr><tr><td><a href="https://app.asana.com/0/0/1217843707362885" target="_blank">SAS: Audit historical CC sends and document recurring annual campaigns</a></td><td class="">1d</td><td>Markology Support Team</td><td>2026-12-07</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we're waiting on Constant Contact access to review the past sends.</td></tr><tr><td><a href="https://app.asana.com/0/0/1217843746081422" target="_blank">SAS: Update Constant Contact sender domain to sas-acct.com</a></td><td class="">1d</td><td>Markology Support Team</td><td>2026-12-07</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we're waiting on Constant Contact access to add and verify the sas-acct.com sender address.</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Keen Capital</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">11 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1213814765843279" target="_blank">Review animated video before next step</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-03-30</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">https://drive.google.com/file/d/1KswzhbFJfFVv3yvZkRmSK0QcDNYEOKA6/view?usp=sharing
 
 ---
 Client access issue (Katherine Hollenbeck, 2026-04-28):
 I can't access this link.
 
 ---
-Acces</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-03-30</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+Access issue flagged (202</td></tr><tr><td><a href="https://app.asana.com/0/0/1215788490311661" target="_blank">Keen Meta Ads: Launch local HNW campaign (build campaign + ad sets + a</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-06-22</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Flagged: Cannot execute Meta Ads campaign launch. This agent has Google Ads tools only -- Meta/Facebook Ads Manager API access is not provisioned. No new comments or instructions posted this cycle.
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215788490311661" target="_blank">Keen Meta Ads: Launch local HNW campaign (build campaign + ad sets + a</a><br><span class="comment-excerpt">Flagged: Cannot execute Meta Ads campaign launch. This agent has Google Ads tools only -- Meta/Facebook Ads Manager API access is not provisioned. No new comments or instructions p</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+W</td></tr><tr><td><a href="https://app.asana.com/0/0/1215812976196462" target="_blank">Start meta retargeting ads</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-06-19</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Flagged: Cannot execute Meta retargeting ads setup. No Meta Ads API access exists for this agent, and no new instructions have been posted since the last review.
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215812976196462" target="_blank">Start meta retargeting ads</a><br><span class="comment-excerpt">Flagged: Cannot execute Meta retargeting ads setup. No Meta Ads API access exists for this agent, and no new instructions have been posted since the last review.
+What I checked: task comments (none p</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270528222739" target="_blank">SEO Blog: Signs Your Financial Plan Needs an Update (And What to Do Ne</a></td><td class="flag-cell">36d</td><td>writing@markology.io</td><td>2026-06-16</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1MTT2KeKG45-SUAL87uj3G_gSbfuu1iQNfg9cD2maGJM/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270640001430" target="_blank">Internal Review of blog: Alternative Investments for High Net Worth In</a></td><td class="flag-cell">36d</td><td>writing@markology.io</td><td>2026-06-09</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215271671586028" target="_blank">15X Citations</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-06-15</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">In progress: citations for June.</td></tr><tr><td><a href="https://app.asana.com/0/0/1215788754400595" target="_blank">Keen Meta Ads: 30-day performance review + creative refresh decision</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-07-22</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Flagged: Cannot run Meta Ads 30-day performance review. Two blockers remain unresolved (re-checked this cycle, no new comments found).
 
-What I checked: t</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-19</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270528222739" target="_blank">SEO Blog: Signs Your Financial Plan Needs an Update (And What to Do Ne</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1MTT2KeKG45-SUAL87uj3G_gSbfuu1iQNfg9cD2maGJM/edit</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>writing@markology.io</td>
-          <td>2026-06-16</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270640001430" target="_blank">Internal Review of blog: Alternative Investments for High Net Worth In</a></td>
-          <td class="flag-urgent num">34d</td>
-          <td>writing@markology.io</td>
-          <td>2026-06-09</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215271671586028" target="_blank">15X Citations</a><br><span class="comment-excerpt">In progress: citations for June.</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215788754400595" target="_blank">Keen Meta Ads: 30-day performance review + creative refresh decision</a><br><span class="comment-excerpt">Flagged: Cannot run Meta Ads 30-day performance review. Two blockers remain unresolved (re-checked this cycle, no new comments found).
-
-(1) The Meta Ads launch task (12157884903116</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-22</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215793930007042" target="_blank">Keen: Build dedicated /team/ index page</a><br><span class="comment-excerpt">Blocked on two items before Person schemas can be injected. Please resolve both, then re-queue this task.
+(1) The Meta Ads launch task (1215788490311661) has not been exe</td></tr><tr><td><a href="https://app.asana.com/0/0/1215793930007042" target="_blank">Keen: Build dedicated /team/ index page</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-06-17</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked on two items before Person schemas can be injected. Please resolve both, then re-queue this task.
 
 BLOCKER 1: Publish the /team/ page
-Vita built the page at https://keeninv</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-17</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+Vita built the page at https://keeninvestors.com/team/ and</td></tr><tr><td><a href="https://app.asana.com/0/0/1216253398745252" target="_blank">Keen Capital: Katie approves Q2 newsletter and requests it be sent</a></td><td class="flag-cell">36d</td><td>writing@markology.io</td><td>2026-07-07</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Cannot send/schedule Keen Capital Q2 newsletter. Blocker confirmed on re-check (2026-07-07).
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216253398745252" target="_blank">Keen Capital: Katie approves Q2 newsletter and requests it be sent</a><br><span class="comment-excerpt">Cannot send/schedule Keen Capital Q2 newsletter. Blocker confirmed on re-check (2026-07-07).
-
-Checked: (1) asana_list_comments — zero comments on this task; no new instructions fro</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>writing@markology.io</td>
-          <td>2026-07-07</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216802872062874" target="_blank">Keen Capital: Katie requesting latest Keen Insight published to blog</a><br><span class="comment-excerpt">Katie Hollenbeck (Keen Capital) is requesting that the latest Keen Insight piece be published to the blog. No specific article was attached but Katie is asking for &quot;the latest&quot; edi</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-28</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213721018777556" target="_blank">SEO Blog: Where to Put Cash Right Now: Options for High Net Worth Inve</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1L6ID8TenxkQBXo6zAeIwB79bOumVqDYu28dtkq2Q1sE/edit
+Checked: (1) asana_list_comments — zero comments on this task; no new instructions from Whitney or Katie. </td></tr><tr><td><a href="https://app.asana.com/0/0/1216802872062874" target="_blank">Keen Capital: Katie requesting latest Keen Insight published to blog</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-07-28</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Katie Hollenbeck (Keen Capital) is requesting that the latest Keen Insight piece be published to the blog. No specific article was attached but Katie is asking for &quot;the latest&quot; edition to go</td></tr><tr><td><a href="https://app.asana.com/0/0/1213721018777556" target="_blank">SEO Blog: Where to Put Cash Right Now: Options for High Net Worth Inve</a></td><td class="flag-cell">20d</td><td>writing@markology.io</td><td>2026-05-06</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1L6ID8TenxkQBXo6zAeIwB79bOumVqDYu28dtkq2Q1sE/edit
 
 ---
 Client edit request (Katherine Hollenbeck, 2026-05-18):
-I made some heav</span></td>
-          <td class="flag-urgent num">18d</td>
-          <td>writing@markology.io</td>
-          <td>2026-05-06</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Specialized Accounting Services (SAS)</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>13</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216139830500704" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-07</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216139649986358" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-21</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216139851596917" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-14</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1210814698009029" target="_blank">Adding www in front - can we do this Friday night or Sunday night? Let</a><br><span class="comment-excerpt">\\n---\\nClient edit request (Vita A, 2025-11-28):\nI think Sunday night would be best.\n\n\\n---\\nClient edit request (Vita A, 2025-11-07):\nhi https://app.asana.com/0/profile/11</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216139830471768" target="_blank">A/B Manage Google Ads Campaign</a><br><span class="comment-excerpt">Blocked: we can't run the A/B ad test until your Google Ads account is linked to our manager account.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-13</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216139649986349" target="_blank">A/B Manage Google Ads Campaign</a><br><span class="comment-excerpt">Blocked: we can't run the A/B ad test until your Google Ads account is linked to our manager account.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-20</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216449485839456" target="_blank">SEO - SAS - On-page brand + hygiene cleanup (retire 'SAS CPAs' brand i</a><br><span class="comment-excerpt">Blocked: we need new WordPress access to sas-acct.com before we can update the page titles and fix the double headings.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-17</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216139844088889" target="_blank">A/B Manage Google Ads Campaign</a><br><span class="comment-excerpt">Blocked: we can't run the A/B ad test until your Google Ads account is linked to our manager account.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-27</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216464530232765" target="_blank">SEO - SAS - Build real structured-data graph (AccountingService/LocalB</a><br><span class="comment-excerpt">Blocked: we need new WordPress access to sas-acct.com and your street address and ZIP before we can add the business schema.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-17</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214363926195930" target="_blank">Design new business cards: images 1 and 2 from Canva, client-specified</a><br><span class="comment-excerpt">Blocked: please confirm the team names and titles for the new business cards so we can build a card for each person.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-01</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217697334922269" target="_blank">SAS: Fix Google listing spelling of Specializes and remove CPAs design</a><br><span class="comment-excerpt">Blocked: the website changes are done, and the Google profile spelling fix and removal of &quot;CPAs&quot; still need to be saved in the profile itself.
-
---------------------
-Blocked: The we</span></td>
-          <td class=" num">-1d</td>
-          <td>Markology Support Team</td>
-          <td>2026-12-07</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217843707362885" target="_blank">SAS: Audit historical CC sends and document recurring annual campaigns</a><br><span class="comment-excerpt">Blocked: we're waiting on Constant Contact access to review the past sends.</span></td>
-          <td class=" num">-1d</td>
-          <td>Markology Support Team</td>
-          <td>2026-12-07</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217843746081422" target="_blank">SAS: Update Constant Contact sender domain to sas-acct.com</a><br><span class="comment-excerpt">Blocked: we're waiting on Constant Contact access to add and verify the sas-acct.com sender address.</span></td>
-          <td class=" num">-1d</td>
-          <td>Markology Support Team</td>
-          <td>2026-12-07</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Core Advisors</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>9</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>40d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1211074978455265" target="_blank">Review SEO Blog Post: Should You Use a 401(k) or a SIMPLE IRA for Your</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1jlSkSOLugYfm_hYIwBz3AyUnil5dLBXNFA5W65yhN6Y/edit
+I made some heavy edits to this piec</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Core Advisors</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">9 urgent, 2 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1211074978455265" target="_blank">Review SEO Blog Post: Should You Use a 401(k) or a SIMPLE IRA for Your</a></td><td class="flag-cell">42d</td><td>writing@markology.io</td><td>2026-05-22</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1jlSkSOLugYfm_hYIwBz3AyUnil5dLBXNFA5W65yhN6Y/edit
 
 ---
 Client edit request (Thomas Gore, 2026-05-07):
-Made a few comments in do</span></td>
-          <td class="flag-urgent num">40d</td>
-          <td>writing@markology.io</td>
-          <td>2026-05-22</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+Made a few comments in doc</td></tr><tr><td><a href="https://app.asana.com/0/0/1214285639028292" target="_blank">SEO Blog: How Much Should Dentists Save for Retirement Each Year?</a></td><td class="flag-cell">36d</td><td>writing@markology.io</td><td>2026-05-26</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1eAYEUAyHRQ5z2HXt7qyiG4cPi-w6qpHNbb8lNQx4ogI/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1214572387500948" target="_blank">Core Advisors: Service page rewrite project (7 pages, SEO+LLM structur</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-05-29</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Flagged — Markology Dev queue. Core Advisors service page rewrite (7 pages, SEO+LLM structure).
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214285639028292" target="_blank">SEO Blog: How Much Should Dentists Save for Retirement Each Year?</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1eAYEUAyHRQ5z2HXt7qyiG4cPi-w6qpHNbb8lNQx4ogI/edit</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>writing@markology.io</td>
-          <td>2026-05-26</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+STATUS UPDATE: WordPress REST credentials were restored as of 2026-08-28 (confirmed by successful Rank </td></tr><tr><td><a href="https://app.asana.com/0/0/1214572561224111" target="_blank">Core Advisors: Practice Valuation Hub expansion (state benchmarks + br</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-05-06</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we need the state-by-state valuation ranges and the broker worksheet checklist items from you before we can build these two sections.</td></tr><tr><td><a href="https://app.asana.com/0/0/1214572790390067" target="_blank">[SEO] Build a dental practice acquisition content hub - preparing your</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-05-29</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://coreadvisors.com/dental-practice-acquisition/</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270836144941" target="_blank">Internal Review of blog: Dental Practice Cash Flow: Why Profit Doesn't</a></td><td class="flag-cell">36d</td><td>writing@markology.io</td><td>2026-06-09</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215271777034275" target="_blank">Create June 2026 Google Ads Campaign</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-06-01</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">*** DUPLICATE TASK -- PLEASE CLOSE THIS ONE ***
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214572387500948" target="_blank">Core Advisors: Service page rewrite project (7 pages, SEO+LLM structur</a><br><span class="comment-excerpt">Flagged — Markology Dev queue. Core Advisors service page rewrite (7 pages, SEO+LLM structure).
+This task is a confirmed duplicate of GID 1215270528176218 (same name, same client, same spec, same board). The full June 2026 campaign spec lives in t</td></tr><tr><td><a href="https://app.asana.com/0/0/1215791064218406" target="_blank">Core Advisors: Re-author 'best dental financial advisors' blog as Core</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-07-12</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1VFVDRbKMD2k3QO99mC7ambpaO1nqh5lCRye9pCx_Ka0/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1213975180834862" target="_blank">Integration from RightCapital into Excel or other platform to populate</a></td><td class="flag-cell">34d</td><td>Vita A</td><td>2026-05-28</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">FLAGGED — Strategy/Dev decision for Whitney + Thomas. Integration from RightCapital to Excel/other platform for live data population is an operations/tech-stack decision (RightCapital API access, targ</td></tr><tr><td><a href="https://app.asana.com/0/0/1218935517423444" target="_blank">Write Blog: How To Sell a Dental Practice: A Step-by-Step Plan for Own</a></td><td class="">0d</td><td>writing@markology.io</td><td>2026-10-02</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1218935757795552" target="_blank">SEO Blog: How To Sell a Dental Practice: A Step-by-Step Plan for Owner</a></td><td class="">0d</td><td>writing@markology.io</td><td>2026-10-05</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1T1cUgErwgjwThhq2zSfKgdmht-eXJhLCa5jCfJ3b_YE/edit
 
-STATUS UPDATE: WordPress REST credentials were restored as of 2026-08-28 (confirmed</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-29</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214572561224111" target="_blank">Core Advisors: Practice Valuation Hub expansion (state benchmarks + br</a><br><span class="comment-excerpt">Blocked: we need the state-by-state valuation ranges and the broker worksheet checklist items from you before we can build these two sections.</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-06</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214572790390067" target="_blank">[SEO] Build a dental practice acquisition content hub - preparing your</a><br><span class="comment-excerpt">Ready for review: https://coreadvisors.com/dental-practice-acquisition/</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-29</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270836144941" target="_blank">Internal Review of blog: Dental Practice Cash Flow: Why Profit Doesn't</a></td>
-          <td class="flag-urgent num">34d</td>
-          <td>writing@markology.io</td>
-          <td>2026-06-09</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215271777034275" target="_blank">Create June 2026 Google Ads Campaign</a><br><span class="comment-excerpt">*** DUPLICATE TASK -- PLEASE CLOSE THIS ONE ***
-
-This task is a confirmed duplicate of GID 1215270528176218 (same name, same client, same spec, same board). The full June 2026 camp</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-01</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215791064218406" target="_blank">Core Advisors: Re-author 'best dental financial advisors' blog as Core</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1VFVDRbKMD2k3QO99mC7ambpaO1nqh5lCRye9pCx_Ka0/edit</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-12</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213975180834862" target="_blank">Integration from RightCapital into Excel or other platform to populate</a><br><span class="comment-excerpt">FLAGGED — Strategy/Dev decision for Whitney + Thomas. Integration from RightCapital to Excel/other platform for live data population is an operations/tech-stack decision (RightCapi</span></td>
-          <td class="flag-urgent num">32d</td>
-          <td>Vita A</td>
-          <td>2026-05-28</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Cherry Hill Advisory</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>6</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213471844376311" target="_blank">Website Updates - Cherry Hill Advisory</a><br><span class="comment-excerpt">
+---
+Client edit request (Jeremiah D. Barwick, 2026-12-07):
+Reviewed. My edits are in this Google</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Cherry Hill Advisory</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">8 urgent, 1 warning</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1213471844376311" target="_blank">Website Updates - Cherry Hill Advisory</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-03-23</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">
 Hi,
 
 We received confirmation for a couple of additional events next month. I've attached here a pdf with all the information and the relevant link.
 
 Thanks,
 
-Alexandrea Lois Caba</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-03-23</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216093647103363" target="_blank">Cherry Hill Advisory: Mike requesting blog SEO optimization and editin</a><br><span class="comment-excerpt">Blocked: we need the blog text or a Google Doc link to it before we can edit and optimize it.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-01</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216086885634247" target="_blank">Cherry Hill Advisory: SEO optimize and edit submitted blog post</a><br><span class="comment-excerpt">Blocked: we need the blog text or a Google Doc link to it before we can edit and optimize it.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-01</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213875021940541" target="_blank">Create FAQ Page (Main)</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1CIXyrrxlqZLNs8jlISuEc0INkSIUhaU9Yd_5p1beFxI/edit
+Alexandrea Lois Cabangon
+Chief of Staff
+</td></tr><tr><td><a href="https://app.asana.com/0/0/1216093647103363" target="_blank">Cherry Hill Advisory: Mike requesting blog SEO optimization and editin</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-07-01</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we need the blog text or a Google Doc link to it before we can edit and optimize it.</td></tr><tr><td><a href="https://app.asana.com/0/0/1216086885634247" target="_blank">Cherry Hill Advisory: SEO optimize and edit submitted blog post</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-07-01</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we need the blog text or a Google Doc link to it before we can edit and optimize it.</td></tr><tr><td><a href="https://app.asana.com/0/0/1213875021940541" target="_blank">Create FAQ Page (Main)</a></td><td class="flag-cell">46d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1CIXyrrxlqZLNs8jlISuEc0INkSIUhaU9Yd_5p1beFxI/edit
 
 ---
 Client edit request (harold@cherryhilladvisory.com, 2026-06-29):
-Comment</span></td>
-          <td class="flag-urgent num">44d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214287071416968" target="_blank">SEO Blog: The Most Common Cybersecurity Control Failures Internal Audi</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/176cThq8h8cajPeOk2kyEECymv0MQNLQ3ONBKYXlmeQ8/edit
+Comments and suggestions ad</td></tr><tr><td><a href="https://app.asana.com/0/0/1214287071416968" target="_blank">SEO Blog: The Most Common Cybersecurity Control Failures Internal Audi</a></td><td class="flag-cell">22d</td><td>writing@markology.io</td><td>2026-05-19</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/176cThq8h8cajPeOk2kyEECymv0MQNLQ3ONBKYXlmeQ8/edit
 
 ---
 Client edit request (alexandrea@cherryhilladvisory.com, 2026-06-04):
-no </span></td>
-          <td class="flag-urgent num">20d</td>
-          <td>writing@markology.io</td>
-          <td>2026-05-19</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214287109959285" target="_blank">SEO Blog: How to Audit AI Systems: A Practical Starting Point for Inte</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/174CruYdbrS1u4T7KvGDnpcjtfAjhyNu5CoxxrIR9z9o/edit
+no link</td></tr><tr><td><a href="https://app.asana.com/0/0/1214287109959285" target="_blank">SEO Blog: How to Audit AI Systems: A Practical Starting Point for Inte</a></td><td class="flag-cell">20d</td><td>writing@markology.io</td><td>2026-05-26</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/174CruYdbrS1u4T7KvGDnpcjtfAjhyNu5CoxxrIR9z9o/edit
 
 ---
 Client edit request (alexandrea@cherryhilladvisory.com, 2026-06-04):
-com</span></td>
-          <td class="flag-urgent num">18d</td>
-          <td>writing@markology.io</td>
-          <td>2026-05-26</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+commented</td></tr><tr><td><a href="https://app.asana.com/0/0/1219955300034037" target="_blank">Client Review of blog: Agentic EQA: Where AI Speeds the Assessment and</a></td><td class="flag-cell">11d</td><td>Markology Support Team</td><td>2026-11-28</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/14oiE3u2PipeyQQIhwlpkeTgls-P4f2hmNhNBwp8Dj1g/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1219955147990193" target="_blank">Input blog into platform: Agentic EQA: Where AI Speeds the Assessment </a></td><td class="flag-cell">11d</td><td>Unassigned</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215348758411349" target="_blank">Start Nurture Funnel Email Tracks for Every Lead Magnet</a></td><td class="flag-warn">6d</td><td>writing@markology.io</td><td>2026-11-20</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://app.brevo.com/automation/automations
 
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Bookkeeping for Brokers (BFB)</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>4</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1212352228945499" target="_blank">Create /videos page and also a video post page</a><br><span class="comment-excerpt">---
-Client edit request (Vita A, 2025-12-22):
-hi https://app.asana.com/0/profile/1195948299032341 could you please share the login credentials for the BFB site when you have a chan</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+https://drive.google.com/drive/folders/1aYKYto-iwblLbwy1uD2enOMJpPFjbc9i
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214287544699513" target="_blank">Weekly SEO Blog #1</a><br><span class="comment-excerpt">Blocked: topic unclear — please add a working title or blog angle to this task so the Writing agent can draft it.</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-05</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+_____
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214730518027332" target="_blank">Bookkeeping for Brokers (BFB): Run E-E-A-T audit + Markology-side dev </a><br><span class="comment-excerpt">Blocked: we need Jeremy to send the full bio, LinkedIn link and headshot for both Austin and Jeremy before we can finish this work.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-03</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216192758183814" target="_blank">SEO Blog: 1099-NEC For Real Estate Brokerages: How To Pay Agents Witho</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1ziPq6hzdaRtr9cQLn81y5QDonWNiuuYt7-7vxoIeD9w/edit
-
----
-Client edit request (jeremy@amarlo.co, 2026-08-13):
-There is no doc link</span></td>
-          <td class="flag-urgent num">31d</td>
-          <td>writing@markology.io</td>
-          <td>2026-07-21</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Steven M. Ellard, CPA</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>4</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215271699161300" target="_blank">Client review of blog post: How Much Does Payroll Cost for a Small Bus</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1hYOhhSrhrkaIKLM-di7ayFwMk4WisQiqz-IylkHpy_o/edit
+Ready for review - Internal Audit &amp; Quality Servic</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Steven M. Ellard, CPA</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">8 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1215271699161300" target="_blank">Client review of blog post: How Much Does Payroll Cost for a Small Bus</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1hYOhhSrhrkaIKLM-di7ayFwMk4WisQiqz-IylkHpy_o/edit
 
 ---
 Client access issue (Steve Ellard, 2026-07-01):
-My access is blocked</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214172249830340" target="_blank">Client Review of blog: Airbnb &amp; VRBO Tax on Cape Cod: What Hosts Actua</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1BlAjIl4kp0nZJulDm1I3BFJCX4xkwdo9AT_MXc7b48c/edit?usp=sharing</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214153786392924" target="_blank">SEO Blog: Airbnb &amp; VRBO Tax on Cape Cod: What Hosts Actually Owe</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1BlAjIl4kp0nZJulDm1I3BFJCX4xkwdo9AT_MXc7b48c/edit?usp=sharing</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>writing@markology.io</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213105448669569" target="_blank">SEO Blog Post: How Much Should You Pay Yourself As a Business Owner?</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1aeAhymmyNBuzifVZcF7f3AcRcNb46NuAHbJX6VHxFEo/edit?tab=t.0</span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>writing@markology.io</td>
-          <td>2026-03-09</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">TL;DR Accounting</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>4</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270561189791" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-08</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270640093955" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270676085128" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215270836144636" target="_blank">SEO Blog: [BLOG NAME]</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-01</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">KB Financial Advisors</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>4</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>45d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214287110544339" target="_blank">SEO Blog: Should You Sell in a Tender Offer or Wait for the IPO?</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1B6VNBqcNaoN525W7AyCGMibcXufLIH_6NlJoCd3bh9g/edit</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>writing@markology.io</td>
-          <td>2026-05-19</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217999240033632" target="_blank">SEO Blog: Opportunity Zone Fund After an IPO: How to Defer Capital Gai</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1DMLcvtEOSOCQU8dF-ln5ZotjkcSlEsR748z5uWriqiY/edit
+My access is blocked</td></tr><tr><td><a href="https://app.asana.com/0/0/1214172249830340" target="_blank">Client Review of blog: Airbnb &amp; VRBO Tax on Cape Cod: What Hosts Actua</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1BlAjIl4kp0nZJulDm1I3BFJCX4xkwdo9AT_MXc7b48c/edit?usp=sharing</td></tr><tr><td><a href="https://app.asana.com/0/0/1214153786392924" target="_blank">SEO Blog: Airbnb &amp; VRBO Tax on Cape Cod: What Hosts Actually Owe</a></td><td class="flag-cell">47d</td><td>writing@markology.io</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1BlAjIl4kp0nZJulDm1I3BFJCX4xkwdo9AT_MXc7b48c/edit?usp=sharing</td></tr><tr><td><a href="https://app.asana.com/0/0/1213105448669569" target="_blank">SEO Blog Post: How Much Should You Pay Yourself As a Business Owner?</a></td><td class="flag-cell">36d</td><td>writing@markology.io</td><td>2026-03-09</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1aeAhymmyNBuzifVZcF7f3AcRcNb46NuAHbJX6VHxFEo/edit?tab=t.0</td></tr><tr><td><a href="https://app.asana.com/0/0/1217998921881423" target="_blank">Client Review of blog: Should Your Cape Cod Small Business Elect S-Cor</a></td><td class="flag-cell">20d</td><td>Steve Ellard</td><td>2026-09-30</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1w0gQJEcoURLxcYzGjQhp-g9QZ0x6opMAqRy7DI0KsFQ/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1218920868581852" target="_blank">Client Review of blog: Year-End Payroll Checklist for Cape Cod Employe</a></td><td class="flag-cell">19d</td><td>Steve Ellard</td><td>2026-11-10</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1O2eIuW9OBEwjdY5OutmvYpuf0-QuSOBMfJffeqqdKUM/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1218939312706488" target="_blank">Client Review of blog: HOA Budget: How Cape Cod Condo Associations Pla</a></td><td class="flag-cell">19d</td><td>Steve Ellard</td><td>2026-11-10</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/19K4ICmwo1DUkFPrCnHJQo6oCHeOLcqLMtpwIeSr9Tg0/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1218917782122110" target="_blank">Client Review of blog: Switching Payroll Providers on Cape Cod: Why Ja</a></td><td class="flag-cell">19d</td><td>Steve Ellard</td><td>2026-11-10</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1-NQY_V4E10XA7SYG_6FUbYne41_4R9qJij8_u0JrASY/edit</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">KB Financial Advisors</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">7 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1212341920744960" target="_blank">Post social posts about blog</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1212364536000829" target="_blank">VIDEO: 5 Reasons Your Deferred Compensation Plan is a Bad Idea </a></td><td class="flag-cell">50d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1214287110544339" target="_blank">SEO Blog: Should You Sell in a Tender Offer or Wait for the IPO?</a></td><td class="flag-cell">47d</td><td>writing@markology.io</td><td>2026-05-19</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1B6VNBqcNaoN525W7AyCGMibcXufLIH_6NlJoCd3bh9g/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1213868208752170" target="_blank">Client Review of blog: Tax Smart Moves for Tender Offers (2026 Guide)</a></td><td class="flag-cell">22d</td><td>landon@kbadvisors.com</td><td>2026-11-10</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1rkt_MD-FrVX6H1ANjuIrqa-hMWVJiUZWg4hqXQyGYw0/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1217999240033632" target="_blank">SEO Blog: Opportunity Zone Fund After an IPO: How to Defer Capital Gai</a></td><td class="flag-cell">20d</td><td>writing@markology.io</td><td>2026-11-18</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1DMLcvtEOSOCQU8dF-ln5ZotjkcSlEsR748z5uWriqiY/edit
 
 --------------------
 2026-09-17
-Ready for review: https://docs.google.com/do</span></td>
-          <td class="flag-urgent num">18d</td>
-          <td>writing@markology.io</td>
-          <td>2026-11-18</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214595916086485" target="_blank">FAANG company-specific equity guides (top 10 employers)</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1nRbe4ix4B-OC2YR07rL-XAaeupdw-Ng6WIsj0wXW28g/edit
+Ready for review: https://docs.google.com/document/d/1hbB-eUzxvi</td></tr><tr><td><a href="https://app.asana.com/0/0/1214595916086485" target="_blank">FAANG company-specific equity guides (top 10 employers)</a></td><td class="flag-cell">14d</td><td>writing@markology.io</td><td>2026-07-31</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1nRbe4ix4B-OC2YR07rL-XAaeupdw-Ng6WIsj0wXW28g/edit
 
 ---
 Client edit request (landon@kbadvisors.com, 2026-07-30):
-Anthropic speci</span></td>
-          <td class="flag-urgent num">12d</td>
-          <td>writing@markology.io</td>
-          <td>2026-07-31</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+Anthropic specific blog post
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214287068720416" target="_blank">Client Review of blog: Should You Sell in a Tender Offer or Wait for t</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1B6VNBqcNaoN525W7AyCGMibcXufLIH_6NlJoCd3bh9g/edit
+https</td></tr><tr><td><a href="https://app.asana.com/0/0/1214287068720416" target="_blank">Client Review of blog: Should You Sell in a Tender Offer or Wait for t</a></td><td class="flag-cell">13d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1B6VNBqcNaoN525W7AyCGMibcXufLIH_6NlJoCd3bh9g/edit
 
 ---
 Client edit request (landon@kbadvisors.com, 2026-06-29):
-need access to </span></td>
-          <td class="flag-urgent num">11d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+need access to this Google doc</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Ashford Sky</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">6 urgent, 3 warning, 2 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1214153786392938" target="_blank">Develop ETA Page</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Final ready: https://ashfordsky.com/acquisition-entrepreneur</td></tr><tr><td><a href="https://app.asana.com/0/0/1214203213492117" target="_blank">Changes to Ecommerce Page Hero</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-04-24</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">## Task
+Replace the hero photo of Darin Pierson on the Ashford Sky e-commerce page.
 
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">The Fitness CPA</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>3</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>45d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213964810245947" target="_blank">Create New Drip Funnels</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1MEIwKwkOrONJcf1Jp0NlkgneW-W5ihbwuUArAXDg1ss/edit?tab=t.0</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Unassigned</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+## On which page or site
+https://ashfordsky.com/e-commerce/ (Webflow site)
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1212738464336701" target="_blank">Create New Drip Funnels</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1MEIwKwkOrONJcf1Jp0NlkgneW-W5ihbwuUArAXDg1ss/edit?tab=t.0</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>writing@markology.io</td>
-          <td>2026-03-23</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+## What client
+Ashford Sky (Local Month</td></tr><tr><td><a href="https://app.asana.com/0/0/1216224071071014" target="_blank">Run webinar for 23rd -</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://ashfordsky.com/webinar/
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1210154929870343" target="_blank">Add the email signature pic to this folder - Create folder for approve</a><br><span class="comment-excerpt">We'll just use this one? https://www.dropbox.com/home/!Content%20Marketing%20Team/Eric%20Content/Headshots%20-%20Aragon%20AI%202024%2007
-
----
-Client edit request (Eric Killian, 202</span></td>
-          <td class="flag-urgent num">9d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Traktion</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>3</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>45d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1212560716737427" target="_blank">Create landing page - specifically on estimated taxes; s-corp; reasona</a><br><span class="comment-excerpt">Ready for review: https://www.figma.com/design/pg7uk0n7ecEerv41zqlIJz/47863---Traktion-Firm?node-id=31-2&amp;p=f&amp;t=SQBnIwwxXl2TGkTZ-0</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217996046304724" target="_blank">Write Blog: How Therapists Can Forecast Income With Variable Session C</a></td>
-          <td class="flag-urgent num">32d</td>
-          <td>writing@markology.io</td>
-          <td>2026-08-28</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217994468549398" target="_blank">Create September 2026 Google Ads Campaign</a><br><span class="comment-excerpt">Needed for Traktion meeting 2026-09-30
 --------------------
-Needed for Traktion meeting 2026-10-14</span></td>
-          <td class="flag-urgent num">11d</td>
-          <td>Markology Support Team</td>
-          <td>2026-11-25</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+Blocked: The webinar page at https://ashfordsky.com/webinar/ is live as an on-demand replay, and we need to know what edits you </td></tr><tr><td><a href="https://app.asana.com/0/0/1214797062429848" target="_blank">E-E-A-T Sprint P2: Build Out About/Team Page + Author Bylines on All P</a></td><td class="flag-cell">36d</td><td>Unassigned</td><td>2026-06-14</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">PRIORITY 2 of 3 from E-E-A-T Audit (May 14, 2026). Overall audit grade: F.
 
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">BizBud</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>3</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213798815344827" target="_blank">Input blog into platform: LLC vs S Corp for Content Creators: What Act</a><br><span class="comment-excerpt">not connected to a parent task and no blog link yet
+The team page exists but is not linked from the main nav (confirmed May 2026 Strategy Review). Needs:
+- Link from main nav
+-</td></tr><tr><td><a href="https://app.asana.com/0/0/1214203213492102" target="_blank">Create SaaS Scorecard</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-05-14</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready to make live! Remove the &quot;stay in the loop&quot; section! </td></tr><tr><td><a href="https://app.asana.com/0/0/1216670972008156" target="_blank">Ashford Sky: Confirm webinar link won't break before Monday social pos</a></td><td class="flag-cell">36d</td><td>Markology Support Team</td><td>2026-07-20</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Darin Pierson (owner, Ashford Sky CPA) plans to post on social media Monday July 20 about an upcoming webinar. Before doing so, he needs confirmation that the sign-up link at https://ashfordsky.com/we</td></tr><tr><td><a href="https://app.asana.com/0/0/1220144154912547" target="_blank">Input blog into platform: Franchise Due Diligence: What to Check Befor</a></td><td class="flag-warn">6d</td><td>Erin Cowan</td><td>2026-12-01</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1218917782154153" target="_blank">Input blog into platform: Normalized EBITDA: How Acquisition Entrepren</a></td><td class="flag-warn">6d</td><td>Erin Cowan</td><td>2026-12-01</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Done: The blog is live again at https://ashfordsky.com/normalized-ebitda/.</td></tr><tr><td><a href="https://app.asana.com/0/0/1218924175573071" target="_blank">Input blog into platform: Quality of Earnings Report Cost: What Acquis</a></td><td class="flag-warn">6d</td><td>Markology Support Team</td><td>2026-12-01</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220144358155652" target="_blank">Input blog into platform: Ecommerce Due Diligence: How to Check the Bo</a></td><td class="">0d</td><td>Karen</td><td>2026-12-08</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell"> https://docs.google.com/document/d/1_d1q9a2IVcSXZAhn3eDIPvKUuYLxsMgczBO6nUBi9ws/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1220144358364350" target="_blank">Input blog into platform: FDD Item 19: How Franchise Buyers Can Test t</a></td><td class="">0d</td><td>Karen</td><td>2026-12-08</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell"> https://docs.google.com/document/d/1lh3a4A-OdL7xITCEnQynq_WFspN6ulijWVff3grZTMY/edit</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">BizBud</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">4 urgent, 1 warning, 1 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1213798815344827" target="_blank">Input blog into platform: LLC vs S Corp for Content Creators: What Act</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">not connected to a parent task and no blog link yet
 
 ---
 Client concern (Karen, 2026-05-14):
-not connected to a parent task and no blog link yet</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213720758465266" target="_blank">Internal Review of blog: How Much Tax Do Content Creators Actually Pay</a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-04-25</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214247801330250" target="_blank">Create new landing page: International Taxes / Digital Nomad Taxes</a><br><span class="comment-excerpt">Ready for review: https://thebizbud.com/new-international-taxes/ and https://thebizbud.com/new-digital-nomad-taxes/
+not connected to a parent task and no blog link yet</td></tr><tr><td><a href="https://app.asana.com/0/0/1213720758465266" target="_blank">Internal Review of blog: How Much Tax Do Content Creators Actually Pay</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-04-25</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1213433570561689" target="_blank">Add all YouTube videos as single posts to Website with video embedded,</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-03-02</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">https://www.youtube.com/@bizbudllc/videos</td></tr><tr><td><a href="https://app.asana.com/0/0/1212810298410070" target="_blank">Review Website Photos</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">
+https://app.asana.com/1/1195948299032337/profile/1211165501466441 - review for website: https://www.figma.com/design/BvcoKWOBR2vdK6DUydhGao/61149---BizBud--Copy-?node-id=1-294&amp;t=vkhZZR8Nf5X6CQuq-</td></tr><tr><td><a href="https://app.asana.com/0/0/1214247801330250" target="_blank">Create new landing page: International Taxes / Digital Nomad Taxes</a></td><td class="flag-warn">6d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://thebizbud.com/new-international-taxes/ and https://thebizbud.com/new-digital-nomad-taxes/
 
 ---
 Client edit request (Cameron Botes, 2026-05-14):
-I would re</span></td>
-          <td class="flag-warn num">4d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+I would remove the headers so </td></tr><tr><td><a href="https://app.asana.com/0/0/1213141494249168" target="_blank">Create content from videos - ?</a></td><td class="">0d</td><td>Erin Cowan</td><td>2026-03-03</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">    On YouTube - add all videos to the website with transcript - designated pages for each
+    Can add all from the past 12 months - 
 
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Virjee Consulting Dental</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>2</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>45d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216642041208899" target="_blank">Virjee Consulting Dental: Add Google Ads metrics to Gecko dashboard</a><br><span class="comment-excerpt">Blocked: we need access to the Geckoboard account before we can add the Google Ads metrics to the dashboard.</span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>2026-07-20</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
+---
+Client edit request (Vita A, 2026-03-03):
+Let me know if you'</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">The Fitness CPA</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">4 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1212525278031308" target="_blank">Revised Branding: Can we see a few examples of Fedex, Seamed, and Hubs</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-03-20</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://drive.google.com/file/d/1vHEhraQHXt0zlhOO3ty7IV1Ulnl_hm_l/view?usp=drive_link
 
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1219404004541540" target="_blank">Virjee Consulting - Dental: Redesign Dental Consulting hub page with m</a><br><span class="comment-excerpt">Whitney's edit request on 10/9 on the review task (https://app.asana.com/0/0/1218881612033549/f), which was closed at the same time, so no head picks it up:
-&quot;it's not well designed</span></td>
-          <td class="flag-urgent num">16d</td>
-          <td>Unassigned</td>
-          <td>2026-11-20</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+---
+Client request for details (Vita A, 2026-03-23):
+https://app.asana.com/app/asana/-/get_asse</td></tr><tr><td><a href="https://app.asana.com/0/0/1213964810245947" target="_blank">Create New Drip Funnels</a></td><td class="flag-cell">47d</td><td>Unassigned</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1MEIwKwkOrONJcf1Jp0NlkgneW-W5ihbwuUArAXDg1ss/edit?tab=t.0</td></tr><tr><td><a href="https://app.asana.com/0/0/1212738464336701" target="_blank">Create New Drip Funnels</a></td><td class="flag-cell">47d</td><td>writing@markology.io</td><td>2026-03-23</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1MEIwKwkOrONJcf1Jp0NlkgneW-W5ihbwuUArAXDg1ss/edit?tab=t.0</td></tr><tr><td><a href="https://app.asana.com/0/0/1210154929870343" target="_blank">Add the email signature pic to this folder - Create folder for approve</a></td><td class="flag-cell">11d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">We'll just use this one? https://www.dropbox.com/home/!Content%20Marketing%20Team/Eric%20Content/Headshots%20-%20Aragon%20AI%202024%2007
 
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Ashford Sky</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>2</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>45d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216224071071014" target="_blank">Run webinar for 23rd -</a><br><span class="comment-excerpt">Ready for review: https://ashfordsky.com/webinar/
+---
+Client edit request (Eric Killian, 2025-06-02):
+dropbox li</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Bookkeeping for Brokers (BFB)</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">4 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1212352228945499" target="_blank">Create /videos page and also a video post page</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">---
+Client edit request (Vita A, 2025-12-22):
+hi https://app.asana.com/0/profile/1195948299032341 could you please share the login credentials for the BFB site when you have a chance? Thanks!</td></tr><tr><td><a href="https://app.asana.com/0/0/1214287544699513" target="_blank">Weekly SEO Blog #1</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-05-05</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: topic unclear — please add a working title or blog angle to this task so the Writing agent can draft it.</td></tr><tr><td><a href="https://app.asana.com/0/0/1214730518027332" target="_blank">Bookkeeping for Brokers (BFB): Run E-E-A-T audit + Markology-side dev </a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-06-03</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we need Jeremy to send the full bio, LinkedIn link and headshot for both Austin and Jeremy before we can finish this work.</td></tr><tr><td><a href="https://app.asana.com/0/0/1216192758183814" target="_blank">SEO Blog: 1099-NEC For Real Estate Brokerages: How To Pay Agents Witho</a></td><td class="flag-cell">33d</td><td>writing@markology.io</td><td>2026-07-21</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1ziPq6hzdaRtr9cQLn81y5QDonWNiuuYt7-7vxoIeD9w/edit
+
+---
+Client edit request (jeremy@amarlo.co, 2026-08-13):
+There is no doc linked here</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">TL;DR Accounting</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">4 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1215270561189791" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-08</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270640093955" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-22</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270676085128" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-15</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215270836144636" target="_blank">SEO Blog: [BLOG NAME]</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-01</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Virjee Consulting Dental</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">3 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1213359584347819" target="_blank">Create FAQ page for LOCAL - Virjeecpa.com</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-03-05</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1216642041208899" target="_blank">Virjee Consulting Dental: Add Google Ads metrics to Gecko dashboard</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-07-20</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: we need access to the Geckoboard account before we can add the Google Ads metrics to the dashboard.</td></tr><tr><td><a href="https://app.asana.com/0/0/1219404004541540" target="_blank">Virjee Consulting - Dental: Redesign Dental Consulting hub page with m</a></td><td class="flag-cell">18d</td><td>Unassigned</td><td>2026-11-20</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Whitney's edit request on 10/9 on the review task (https://app.asana.com/0/0/1218881612033549/f), which was closed at the same time, so no head picks it up:
+&quot;it's not well designed - can it be be</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Traktion</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">2 urgent, 2 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1212560716737427" target="_blank">Create landing page - specifically on estimated taxes; s-corp; reasona</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://www.figma.com/design/pg7uk0n7ecEerv41zqlIJz/47863---Traktion-Firm?node-id=31-2&amp;p=f&amp;t=SQBnIwwxXl2TGkTZ-0</td></tr><tr><td><a href="https://app.asana.com/0/0/1217996046304724" target="_blank">Write Blog: How Therapists Can Forecast Income With Variable Session C</a></td><td class="flag-cell">34d</td><td>writing@markology.io</td><td>2026-08-28</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1213528405236351" target="_blank">SEO Blog: What Is the Cost of Hiring a Therapist in a Group Practice?</a></td><td class="">0d</td><td>writing@markology.io</td><td>2026-11-25</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1e6x8N5YbTayXanGa-c1v_oYslN1ZczdqXspwZOslZkw/edit
+
+---
+Client edit request (myohannes@32analytics.com, 2026-05-01):
+a minor comment about # of week</td></tr><tr><td><a href="https://app.asana.com/0/0/1217994468549398" target="_blank">Create September 2026 Google Ads Campaign</a></td><td class="">0d</td><td>Markology Support Team</td><td>2026-12-08</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Needed for Traktion meeting 2026-09-30
+--------------------
+Needed for Traktion meeting 2026-10-14</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Tarleton Estate Attorney</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">2 urgent, 3 warning, 1 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1214287067631730" target="_blank">SEO Blog: What Happens to a Business When the Owner Dies in Texas?</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-05-19</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1HXu9W5RIF8RsUwdL57_vO9tMjOOPI807vAuC1cl7rv0/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1216465774547826" target="_blank">Update website with new employees / delete 1</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://tarletonfirm.com/team/</td></tr><tr><td><a href="https://app.asana.com/0/0/1213365786636740" target="_blank">Replace chart in trusts vs. wills blog with new graphic (from Allan's </a></td><td class="flag-warn">4d</td><td>Markology Support Team</td><td>2026-12-04</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215792290641021" target="_blank">Dev: Tarleton — Tyler location page build (third Texas market)</a></td><td class="flag-warn">4d</td><td>Markology Support Team</td><td>2026-12-04</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">## BLOCKED — Waiting on Whitney + Allan (2 items)
+
+Vita confirmed on 2026-06-19: shell page at https://tarletonfirm.com/tyler-office/ is live and private, ready for content. Vita is waiting on both it</td></tr><tr><td><a href="https://app.asana.com/0/0/1213720759734771" target="_blank">Input blog into platform: How Much Does Estate Planning Cost in Texas?</a></td><td class="flag-warn">4d</td><td>Markology Support Team</td><td>2026-12-04</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1215271826582945" target="_blank">Input blog post into website: Estate Planning for Blended Families in </a></td><td class="">1d</td><td>Markology Support Team</td><td>2026-12-04</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Affinity Accounting</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">2 urgent, 1 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1214793461504273" target="_blank">Discuss PR/Outreach</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/spreadsheets/d/1FX4d5gncMMJu5Mb2fiUHa6x-ypt_YLweQiuqhZpFwEo/edit</td></tr><tr><td><a href="https://app.asana.com/0/0/1215113045643953" target="_blank">Rankings Improvement Plan — Affinity Accounting (May 2026)</a></td><td class="flag-cell">47d</td><td>Markology Support Team</td><td>2026-05-26</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://markology-agency.github.io/pages/affinity-accounting/rankings-may-2026/</td></tr><tr><td><a href="https://app.asana.com/0/0/1218925499286299" target="_blank">Input blog into platform: Agency Capacity Planning: How to Tell When t</a></td><td class="">1d</td><td>Markology Support Team</td><td>2026-11-23</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">U-Nique Accounting</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 urgent, 1 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1213506011299372" target="_blank">SEO Blog:  How to Use Your Restaurant Tax Return to Plan for 2026 </a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-04-02</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/19VytuCwQveuEBgndO5SCAUku56JQEOiPr7-HznGmd3Y/edit?usp=sharing</td></tr><tr><td><a href="https://app.asana.com/0/0/1220395658376472" target="_blank">Video content calendar </a></td><td class="">0d</td><td>Matt Cianciarulo</td><td>2026-12-11</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Add dates for filming / compare with word doc — 
+
+Ready for review: https://drive.google.com/drive/folders/18XHVnKkcPQqWhvqp7cZPX5KLHJHxbaUu</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Vast CFO</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 urgent, 1 new</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1213080623941720" target="_blank">Create landing page </a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1216572746114178" target="_blank">review bios &amp; photos</a></td><td class="">1d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://www.vastcfo.com/team/
 
 --------------------
-Blocked: The webinar page at https://ashfordsky.com/webinar/ is live as an on-demand replay, and we need to </span></td>
-          <td class="flag-urgent num">45d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214797062429848" target="_blank">E-E-A-T Sprint P2: Build Out About/Team Page + Author Bylines on All P</a><br><span class="comment-excerpt">PRIORITY 2 of 3 from E-E-A-T Audit (May 14, 2026). Overall audit grade: F.
-
-The team page exists but is not linked from the main nav (confirmed May 2026 Strategy Review). Needs:
-- </span></td>
-          <td class="flag-urgent num">34d</td>
-          <td>Unassigned</td>
-          <td>2026-06-14</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Vast CFO</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>2</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213080623941720" target="_blank">Create landing page </a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216572746114178" target="_blank">review bios &amp; photos</a><br><span class="comment-excerpt">Ready for review: https://www.vastcfo.com/team/
-
---------------------
-Blocked: Tanner is off the team page and Rem now shows as Vast Lead, and we still need Tracey and Todd's bios </span></td>
-          <td class=" num">-1d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Thompson Flaherty</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215248555498994" target="_blank">Send final files today please!</a><br><span class="comment-excerpt">Cannot proceed: Task is marked Edits Needed with no feedback comments provided. Missing: (1) Canva project link or design reference, (2) Specific edit instructions (no comments exi</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-06-05</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Elevated Tax</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213986575726243" target="_blank">URGENT! KB CPAs Links Broken - All (See below)</a><br><span class="comment-excerpt">BLOCKED — needs WordPress credential key for elevatedtax.com.
-
-Part A (kbcpas.net broken redirects) has been spun off as a Vita subtask: task GID 1215050028653491. Vita can proceed</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-05-07</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Cherry Hill</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213546439239100" target="_blank">SEO Blog:  The Most Common Cybersecurity Control Failures Internal Aud</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1IQH1VQXDSES3Jv0LpBUN9uIUALQDeVJ4BI5JtK6IFEA/edit?tab=t.0</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-03-18</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">U-Nique Accounting</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213506011299372" target="_blank">SEO Blog:  How to Use Your Restaurant Tax Return to Plan for 2026 </a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/19VytuCwQveuEBgndO5SCAUku56JQEOiPr7-HznGmd3Y/edit?usp=sharing</span></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>2026-04-02</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Tarleton</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>53d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1212713236017760" target="_blank">SEO Blog Post: TBD </a></td>
-          <td class="flag-urgent num">53d</td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header red">
-    <span class="client-name">Specialized Accounting Services (SAS-CPAs)</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>18d</strong></span>
-      <span class="traffic-light red">URGENT</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1210987007395759" target="_blank">Review Biggby Coffee Convention - Emails</a><br><span class="comment-excerpt">Emails: https://docs.google.com/document/d/1xu0aYS9FGSWEiJdyhjO5Lo0AQ_V_biVj9teEXdK-tOQ/edit?usp=sharing
+Blocked: Tanner is off the team page and Rem now shows as Vast Lead, and we still need Tracey and Todd's bios plus a headshot for </td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Specialized Accounting Services (SAS-CPAs)</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1210987007395759" target="_blank">Review Biggby Coffee Convention - Emails</a></td><td class="flag-cell">20d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Emails: https://docs.google.com/document/d/1xu0aYS9FGSWEiJdyhjO5Lo0AQ_V_biVj9teEXdK-tOQ/edit?usp=sharing
 
 https://www.canva.com/design/DAGwreqO-CY/UXloipP294Hph4Qws3BmEg/edit
 
-http</span></td>
-          <td class="flag-urgent num">18d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+https://app.asana.com/ap</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Thompson Flaherty</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1215248555498994" target="_blank">Send final files today please!</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-06-05</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Cannot proceed: Task is marked Edits Needed with no feedback comments provided. Missing: (1) Canva project link or design reference, (2) Specific edit instructions (no comments exist), (3) File export</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Elevated Tax</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1213986575726243" target="_blank">URGENT! KB CPAs Links Broken - All (See below)</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-05-07</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">BLOCKED — needs WordPress credential key for elevatedtax.com.
 
-<div class="client-card">
-  <div class="client-card-header yellow">
-    <span class="client-name">Thompson Flaherty CPA</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>4d</strong></span>
-      <span class="traffic-light yellow">WARNING</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1214443315378472" target="_blank">Write blog post</a><br><span class="comment-excerpt">Blocked: parent task &quot;SEO Blog Post: TBD&quot; still has no topic defined and no Client edit request found in parent notes — please update the parent task name and notes with the blog t</span></td>
-          <td class="flag-warn num">4d</td>
-          <td>writing@markology.io</td>
-          <td>2026-12-02</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
+Part A (kbcpas.net broken redirects) has been spun off as a Vita subtask: task GID 1215050028653491. Vita can proceed on that independent</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Cherry Hill</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1213546439239100" target="_blank">SEO Blog:  The Most Common Cybersecurity Control Failures Internal Aud</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>2026-03-18</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1IQH1VQXDSES3Jv0LpBUN9uIUALQDeVJ4BI5JtK6IFEA/edit?tab=t.0</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">MedTax</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1212352228945469" target="_blank">Make case study / scenario based landing page</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Case Study: https://www.figma.com/design/4tiYEOXtIkc1Z9ry5PchPb/-55493---Mizzen-Tax---Accounting-Website?node-id=1-15421
 
-<div class="client-card">
-  <div class="client-card-header yellow">
-    <span class="client-name">Adam Traywick</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>3d</strong></span>
-      <span class="traffic-light yellow">WARNING</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1217105516122740" target="_blank">Input blog post into website: S-Corp Election for Electrical Contracto</a><br><span class="comment-excerpt">---
+https://app.asana.com/app/asana/-/get_asset?asset_id=1212502704176249
+
+
+
+Simil</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header red"><span class="client-name">Virjee</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 urgent</span><span class="traffic-light red">URGENT</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1212692038554743" target="_blank">SEO Blog Post: Can dentists use short-term rentals to reduce taxes?</a></td><td class="flag-cell">55d</td><td>Markology Support Team</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1JEjItrw5IuV9CqOOQhuqBDOZHhnKOaZL012r4DfjwZA/edit?tab=t.0#heading=h.d3gzu2bbuklc</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header green"><span class="client-name">Cherry Hill CFO</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 new</span><span class="traffic-light green">OK</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1216964518297882" target="_blank">Review CFO about page</a></td><td class="">0d</td><td>Erin Cowan</td><td>2026-12-08</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Ready for review: https://docs.google.com/document/d/1l5VPkxgYhLdVFqBlyNQVrVIe60kZSWmMOrj3tEXBMmU/edit
+
+---
+Client edit request (alexandrea@cherryhilladvisory.com, 2026-08-06):
+Extensive feedback on p</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header yellow"><span class="client-name">Adam Traywick</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">1 warning</span><span class="traffic-light yellow">WARNING</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1217105516122740" target="_blank">Input blog post into website: S-Corp Election for Electrical Contracto</a></td><td class="flag-warn">5d</td><td>Erin Cowan</td><td>—</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">---
 Client edit request (Karen, 2026-08-07):
 no blog link posted
 
@@ -1564,95 +255,8 @@ no blog link posted
 
 ---
 Client edit request (Karen, 2026-12-03):
-no </span></td>
-          <td class="flag-warn num">3d</td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+no blog link posted</td></tr></tbody></table></div></div></div><div class="client-card"><div class="client-card-header yellow"><span class="client-name">Thompson Flaherty CPA</span><div style="display:flex;align-items:center;gap:12px"><span style="font-size:13px;color:var(--c-text-muted)">3 warning</span><span class="traffic-light yellow">WARNING</span></div></div><div class="client-card-body"><div class="table-wrap"><table class="data-table"><thead><tr><th>Task</th><th>Age</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead><tbody><tr><td><a href="https://app.asana.com/0/0/1214443315378472" target="_blank">Write blog post</a></td><td class="flag-warn">6d</td><td>writing@markology.io</td><td>2026-12-02</td><td><span class="type-badge">Edits Needed</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">Blocked: parent task &quot;SEO Blog Post: TBD&quot; still has no topic defined and no Client edit request found in parent notes — please update the parent task name and notes with the blog topic/angle</td></tr><tr><td><a href="https://app.asana.com/0/0/1218924175587328" target="_blank">[HOLD: client has not approved] Input blog into platform: Illinois Rep</a></td><td class="flag-warn">6d</td><td>Erin Cowan</td><td>2026-12-02</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr><tr><td><a href="https://app.asana.com/0/0/1220145290355066" target="_blank">Input blog into platform: Missouri Estimated Tax Payments: How St. Lou</a></td><td class="flag-warn">5d</td><td>Unassigned</td><td>—</td><td><span class="type-badge">Tasks Needing Revision</span></td></tr><tr class="excerpt-row"><td colspan="5" class="excerpt-cell">—</td></tr></tbody></table></div></div></div></div>
 </div>
-
-<div class="client-card">
-  <div class="client-card-header green">
-    <span class="client-name">Tarleton Estate Attorney</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>2</strong> tasks</span>
-      <span class="stat-mini">oldest <strong>2d</strong></span>
-      <span class="traffic-light green">NEW</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1213365786636740" target="_blank">Replace chart in trusts vs. wills blog with new graphic (from Allan's </a></td>
-          <td class=" num">2d</td>
-          <td>Markology Support Team</td>
-          <td>2026-12-04</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1215792290641021" target="_blank">Dev: Tarleton — Tyler location page build (third Texas market)</a><br><span class="comment-excerpt">## BLOCKED — Waiting on Whitney + Allan (2 items)
-
-Vita confirmed on 2026-06-19: shell page at https://tarletonfirm.com/tyler-office/ is live and private, ready for content. Vita i</span></td>
-          <td class=" num">2d</td>
-          <td>Markology Support Team</td>
-          <td>2026-12-04</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-<div class="client-card">
-  <div class="client-card-header green">
-    <span class="client-name">Cherry Hill CFO</span>
-    <div style="display:flex;gap:8px;align-items:center">
-      <span class="stat-mini"><strong>1</strong> task</span>
-      <span class="stat-mini">oldest <strong>-1d</strong></span>
-      <span class="traffic-light green">NEW</span>
-    </div>
-  </div>
-  <div class="client-card-body">
-    <div class="table-wrap">
-      <table class="data-table">
-        <thead>
-          <tr><th>Task</th><th class="num">Days Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr>
-        </thead>
-        <tbody>
-          
-        <tr>
-          <td class="task-name-cell"><a href="https://app.asana.com/0/0/1216964518297882" target="_blank">Review CFO about page</a><br><span class="comment-excerpt">Ready for review: https://docs.google.com/document/d/1l5VPkxgYhLdVFqBlyNQVrVIe60kZSWmMOrj3tEXBMmU/edit
-
----
-Client edit request (alexandrea@cherryhilladvisory.com, 2026-08-06):
-Ext</span></td>
-          <td class=" num">-1d</td>
-          <td>Erin Cowan</td>
-          <td>2026-12-03</td>
-          <td><span class="type-pill">Edits Needed</span></td>
-        </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</div>
-
-</div>
-
-<div class="footer">Updated daily at 8am Sydney / 22:00 UTC &nbsp;&bull;&nbsp; Source: Asana Edits Needed status &bull; Tasks Needing Revision sections &bull; Ghost comments &nbsp;&bull;&nbsp; <a href="https://app.asana.com/0/1209521999646340">Master Client Tasks List</a></div>
-
+<div class="wrap"><div class="footer">Updated daily at 8am Sydney / 22:00 UTC &nbsp;&bull;&nbsp; Sources: Edits Needed status field + Tasks Needing Revision sections &nbsp;&bull;&nbsp; <a href="https://app.asana.com/" target="_blank">Open Asana</a></div></div>
 </body>
 </html>

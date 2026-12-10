@@ -1,1331 +1,1238 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex,nofollow">
 <title>Client Feedback Watch</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{
-  --c-bg:#FFFFFF;--c-bg-alt:#F8FAFC;--c-bg-dark:#0F172A;--c-bg-dark-alt:#1E293B;
-  --c-text:#0F172A;--c-text-muted:#64748B;--c-text-light:#94A3B8;--c-text-on-dark:#F8FAFC;
-  --c-text-on-dark-muted:#CBD5E1;--c-border:#E2E8F0;--c-border-dark:#334155;
-  --c-accent:#0F766E;--c-accent-light:#14B8A6;--c-accent-bg:#F0FDFA;
-  --c-good:#16A34A;--c-good-bg:#F0FDF4;
-  --c-warn:#D97706;--c-warn-bg:#FFFBEB;
-  --c-bad:#DC2626;--c-bad-bg:#FEF2F2;
-  --c-ghost:#7C3AED;--c-ghost-bg:#F5F3FF;
-  --font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
-  --max-w:1200px;--radius:10px;--radius-sm:6px;
-  --shadow-sm:0 1px 2px rgba(15,23,42,0.04);--shadow-md:0 4px 12px rgba(15,23,42,0.06)
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--c-text);background:var(--c-bg);-webkit-font-smoothing:antialiased}
-h1,h2,h3,h4{margin:0 0 8px;font-weight:600;letter-spacing:-0.01em}
-p{margin:0 0 8px}
-a{color:var(--c-accent);text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:var(--max-w);margin:0 auto;padding:0 24px}
-.hero{background:var(--c-bg-dark);padding:48px 0 36px;border-bottom:3px solid var(--c-accent)}
-.hero-label{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--c-accent-light);margin-bottom:10px}
-.hero h1{font-size:32px;color:var(--c-text-on-dark);margin-bottom:6px}
-.hero h1 em{font-style:normal;color:var(--c-accent-light)}
-.hero-sub{font-size:13px;color:var(--c-text-on-dark-muted);margin:0}
-.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;padding:28px 0}
-.kpi{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow-sm)}
-.kpi-label{font-size:11px;font-weight:600;color:var(--c-text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:4px}
-.kpi-value{font-size:30px;font-weight:700;letter-spacing:-0.03em;line-height:1;margin-bottom:4px}
-.kpi-sub{font-size:12px;color:var(--c-text-muted)}
-.kpi-value.bad{color:var(--c-bad)}
-.kpi-value.warn{color:var(--c-warn)}
-.kpi-value.good{color:var(--c-good)}
-.kpi-value.ghost{color:var(--c-ghost)}
-.kpi-value.neutral{color:var(--c-text)}
-.section-label{font-size:11px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--c-text-muted);margin:28px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--c-border)}
-.client-card{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;box-shadow:var(--shadow-sm)}
-.client-header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--c-bg-alt);flex-wrap:wrap}
-.indicator{width:12px;height:12px;border-radius:50%;flex-shrink:0}
-.indicator.bad{background:var(--c-bad)}
-.indicator.warn{background:var(--c-warn)}
-.indicator.good{background:var(--c-good)}
-.client-name{font-weight:600;font-size:15px;flex:1}
-.client-meta{font-size:12px;color:var(--c-text-muted)}
-.client-badges{display:flex;gap:6px;flex-wrap:wrap}
-.badge{display:inline-block;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:600}
-.badge-bad{background:var(--c-bad-bg);color:var(--c-bad)}
-.badge-warn{background:var(--c-warn-bg);color:var(--c-warn)}
-.badge-good{background:var(--c-good-bg);color:var(--c-good)}
-.badge-ghost{background:var(--c-ghost-bg);color:var(--c-ghost)}
-.badge-internal{background:#F1F5F9;color:#64748B;font-size:10px;padding:2px 7px}
-.task-table{width:100%;border-collapse:collapse;font-size:13px}
-.task-table th{text-align:left;padding:8px 12px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.06em;color:var(--c-text-muted);border-bottom:1px solid var(--c-border);background:var(--c-bg)}
-.task-table td{padding:8px 12px;border-bottom:1px solid var(--c-border);vertical-align:top}
-.task-table tr:last-child td{border-bottom:none}
-.task-table tr:hover td{background:var(--c-bg-alt)}
-.text-muted{color:var(--c-text-muted)}
-.ghost-comment{margin-top:4px;padding:4px 8px;background:var(--c-ghost-bg);border-left:3px solid var(--c-ghost);border-radius:0 4px 4px 0;font-size:11px;color:var(--c-ghost)}
-footer{text-align:center;padding:32px 0;font-size:12px;color:var(--c-text-muted);border-top:1px solid var(--c-border);margin-top:32px}
-@media(max-width:600px){
-  .hero h1{font-size:24px}
-  .kpi-grid{grid-template-columns:repeat(2,1fr)}
-  .client-header{flex-direction:column;align-items:flex-start}
-  .task-table th:nth-child(3),.task-table td:nth-child(3),
-  .task-table th:nth-child(4),.task-table td:nth-child(4){display:none}
-}
+:root{--c-bg:#FFFFFF;--c-bg-alt:#F8FAFC;--c-bg-dark:#0F172A;--c-bg-dark-alt:#1E293B;--c-text:#0F172A;--c-text-muted:#64748B;--c-text-light:#94A3B8;--c-text-on-dark:#F8FAFC;--c-text-on-dark-muted:#CBD5E1;--c-border:#E2E8F0;--c-border-dark:#334155;--c-accent:#0F766E;--c-accent-light:#14B8A6;--c-accent-bg:#F0FDFA;--c-good:#16A34A;--c-good-bg:#F0FDF4;--c-warn:#D97706;--c-warn-bg:#FFFBEB;--c-bad:#DC2626;--c-bad-bg:#FEF2F2;--font-sans:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;--max-w:1200px;--radius:10px;--radius-sm:6px;--shadow-sm:0 1px 2px rgba(15,23,42,0.04);--shadow-md:0 4px 12px rgba(15,23,42,0.06)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:var(--font-sans);font-size:15px;line-height:1.55;color:var(--c-text);background:var(--c-bg);-webkit-font-smoothing:antialiased}h1,h2,h3,h4{margin:0 0 12px;font-weight:600;letter-spacing:-0.01em}h1{font-size:36px;line-height:1.15}h2{font-size:24px;line-height:1.2}h3{font-size:17px}p{margin:0 0 12px}a{color:var(--c-accent);text-decoration:none}a:hover{text-decoration:underline}
+.topnav{position:sticky;top:0;z-index:100;background:var(--c-bg);border-bottom:1px solid var(--c-border);padding:0 28px}.topnav-inner{max-width:var(--max-w);margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:24px;height:64px}.brand-mark{font-weight:700;font-size:17px;letter-spacing:-0.02em;color:var(--c-text)}
+.wrap{max-width:var(--max-w);margin:0 auto;padding:0 28px}
+.hero{background:var(--c-bg-dark);color:var(--c-text-on-dark);padding:56px 0 48px}.hero-inner{max-width:var(--max-w);margin:0 auto;padding:0 28px}.hero-label{font-size:11px;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--c-accent-light);margin-bottom:12px}.hero-title{font-size:38px;line-height:1.1;color:#fff;margin-bottom:8px}.hero-sub{font-size:14px;color:var(--c-text-on-dark-muted);margin-bottom:0}
+.kpi-section{padding:36px 0 32px}.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.kpi-tile{background:var(--c-bg);border:1px solid var(--c-border);border-radius:var(--radius);padding:20px}.kpi-label{font-size:11px;font-weight:600;color:var(--c-text-muted);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:8px}.kpi-value{font-size:30px;font-weight:700;letter-spacing:-0.02em;color:var(--c-text);line-height:1}.kpi-value.bad{color:var(--c-bad)}.kpi-value.warn{color:var(--c-warn)}.kpi-value.good{color:var(--c-good)}.kpi-value.ok{color:var(--c-accent)}
+.clients-section{padding:16px 0 48px}
+.client-card{border:1px solid var(--c-border);border-radius:var(--radius);margin-bottom:20px;overflow:hidden;background:var(--c-bg)}.client-card.card-urgent{border-left:4px solid var(--c-bad)}.client-card.card-warning{border-left:4px solid var(--c-warn)}.client-card.card-ok{border-left:4px solid var(--c-good)}
+.client-card-header{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;background:var(--c-bg-alt);border-bottom:1px solid var(--c-border);flex-wrap:wrap;gap:10px}.client-name{font-size:16px;font-weight:600}.client-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.stat-pill{display:inline-block;padding:3px 10px;font-size:11px;font-weight:600;border-radius:999px}.stat-urgent{background:var(--c-bad-bg);color:var(--c-bad)}.stat-warning{background:var(--c-warn-bg);color:var(--c-warn)}.stat-new{background:var(--c-accent-bg);color:var(--c-accent)}.stat-muted{background:var(--c-bg);color:var(--c-text-muted);border:1px solid var(--c-border)}
+.badge{display:inline-block;padding:2px 7px;font-size:10px;font-weight:700;border-radius:4px;text-transform:uppercase;letter-spacing:0.04em}.badge-urgent{background:var(--c-bad-bg);color:var(--c-bad)}.badge-warning{background:var(--c-warn-bg);color:var(--c-warn)}.badge-new{background:var(--c-accent-bg);color:var(--c-accent)}
+.type-pill{display:inline-block;padding:2px 7px;font-size:10px;border-radius:4px;background:var(--c-bg-alt);color:var(--c-text-muted);border:1px solid var(--c-border)}
+.table-wrap{overflow-x:auto}table.data-table{width:100%;border-collapse:collapse;font-size:13px}.data-table thead{background:var(--c-bg-dark);color:var(--c-text-on-dark)}.data-table th{padding:10px 14px;text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.05em}.data-table td{padding:11px 14px;border-top:1px solid var(--c-border);vertical-align:top}.data-table tbody tr:hover{background:var(--c-bg-alt)}.data-table .num{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.footer{padding:32px 0;text-align:center;font-size:12px;color:var(--c-text-muted);border-top:1px solid var(--c-border)}
+@media(max-width:768px){.hero-title{font-size:26px}.kpi-grid{grid-template-columns:1fr 1fr}.client-card-header{flex-direction:column;align-items:flex-start}.wrap,.hero-inner{padding:0 16px}.topnav{padding:0 16px}.topnav-inner{height:56px}}
 </style>
 </head>
 <body>
+
+<nav class="topnav">
+  <div class="topnav-inner">
+    <div class="brand-mark">Markology — Client Feedback Watch</div>
+    <div style="font-size:12px;color:var(--c-text-muted)">Updated 2026-12-10 22:00 UTC</div>
+  </div>
+</nav>
+
 <div class="hero">
+  <div class="hero-inner">
+    <div class="hero-label">Daily Automated Watch</div>
+    <h1 class="hero-title">Client Feedback Watch</h1>
+    <p class="hero-sub">Unactioned revision requests across all Markology client boards &mdash; 2026-12-10 &bull; Updated 2026-12-10 22:00 UTC</p>
+  </div>
+</div>
+
+<div class="kpi-section">
   <div class="wrap">
-    <div class="hero-label">Markology · Internal</div>
-    <h1><em>Client Feedback Watch</em></h1>
-    <p class="hero-sub">Unactioned revision requests across all client boards &nbsp;·&nbsp; Updated 2026-12-09 22:10 UTC</p>
+    <div class="kpi-grid">
+      <div class="kpi-tile">
+        <div class="kpi-label">Total Flagged</div>
+        <div class="kpi-value ok">100</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Urgent (&gt;7d stale)</div>
+        <div class="kpi-value bad">80</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Warning (3–7d)</div>
+        <div class="kpi-value warn">4</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">New (&lt;3d)</div>
+        <div class="kpi-value good">16</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Ghost Comments</div>
+        <div class="kpi-value ok">—</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label">Clients Flagged</div>
+        <div class="kpi-value ok">28</div>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="wrap">
-  <div class="kpi-grid">
-    <div class="kpi">
-      <div class="kpi-label">Urgent (&gt;7d)</div>
-      <div class="kpi-value bad">79</div>
-      <div class="kpi-sub">tasks stale &gt;7 days</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Warning (3–7d)</div>
-      <div class="kpi-value warn">4</div>
-      <div class="kpi-sub">approaching stale</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">New (&lt;3d)</div>
-      <div class="kpi-value good">17</div>
-      <div class="kpi-sub">recently flagged</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Ghost Comments</div>
-      <div class="kpi-value ghost">3</div>
-      <div class="kpi-sub">client asked, no reply</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Clients Affected</div>
-      <div class="kpi-value neutral">21</div>
-      <div class="kpi-sub">boards with flags</div>
-    </div>
-    <div class="kpi">
-      <div class="kpi-label">Total Flagged</div>
-      <div class="kpi-value neutral">100</div>
-      <div class="kpi-sub">tasks needing action</div>
+<div class="clients-section">
+  <div class="wrap">
+    <h2 style="margin-bottom:20px">Clients with Flagged Tasks <span style="font-size:14px;font-weight:400;color:var(--c-text-muted)">sorted by urgency</span></h2>
+    <div class="client-card card-urgent" id="client-Unknown">
+  <div class="client-card-header">
+    <div class="client-name">Unknown</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">11 urgent</span>
+      
+      <span class="stat-pill stat-new">3 new</span>
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
   </div>
-
-  <div class="section-label">Per-Client Breakdown — sorted by urgency</div>
-  
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Master Client Tasks List <span class="badge-internal">internal queue</span></span>
-      <span class="client-meta">24 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>23 urgent</span>
-        
-        <span class='badge badge-good'>1 new</span>
-        
-      </div>
-    </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214865766488393" target="_blank">1. Upload Rank Math Pro</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-24</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214865760256535" target="_blank">3. Add NitroPack plugin (national / slow sites only)</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-24</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217997093966010" target="_blank">Internal Review of blog: How Electrical Contractors Should Plan for Q3 Estimated</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-09-15</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213814765843279" target="_blank">Review animated video before next step</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-03-30</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1212713236017760" target="_blank">SEO Blog Post: TBD </a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213506011299372" target="_blank">SEO Blog:  How to Use Your Restaurant Tax Return to Plan for 2026 </a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-04-02</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213546439239100" target="_blank">SEO Blog:  The Most Common Cybersecurity Control Failures Internal Audit Identif</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-03-18</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270528284938" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270561189791" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-08</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270561258139" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270640044274" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270640077169" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270640086541" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270640093955" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270676085128" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270676114894" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270836144636" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-01</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216224071071014" target="_blank">Run webinar for 23rd -</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214287296966405" target="_blank">Video: TBD - May</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-29</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214797062429848" target="_blank">E-E-A-T Sprint P2: Build Out About/Team Page + Author Bylines on All Pages — Ash</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>—</td>
-          <td>2026-06-14</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216139649963399" target="_blank">Create social posts to promote blog: Restaurant Insurance Cost (GL, Workers Comp</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 33d</span></td>
-          <td>Markology Social Team</td>
-          <td>2026-08-18</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1210987007395759" target="_blank">Review Biggby Coffee Convention - Emails</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 21d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1209839358159149" target="_blank">SEO Blog Post: Part 3: Themes</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 9d</span></td>
-          <td>writing@markology.io</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217105673080216" target="_blank">Internal Review of blog: S-Corp Election for Electrical Contractors: Salary vs. </a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-08-16</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr></tbody>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1217105514949886" target="_blank">Input blog post into website: Job Costing for Plumbing Businesses: How to Know I...</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">-1d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1217105673080216" target="_blank">Internal Review of blog: S-Corp Election for Electrical Contractors: Salary vs. ...</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">-1d</td>
+        <td>writing@markology.io</td>
+        <td>2026-08-16</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1217105671838866" target="_blank">Input blog post into website: How To Plan For Cash Flow Swings In Your HVAC Busi...</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">-1d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1211791572331424" target="_blank">Video Cut #1 Development</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-04-29</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270676114894" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-22</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270640086541" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-22</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270640077169" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-15</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270640044274" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-15</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270561258139" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-15</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270528284938" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-22</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214865766488393" target="_blank">1. Upload Rank Math Pro</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-24</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214865760256535" target="_blank">3. Add NitroPack plugin (national / slow sites only)</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-24</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1217997093966010" target="_blank">Internal Review of blog: How Electrical Contractors Should Plan for Q3 Estimated...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-09-15</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216139649963399" target="_blank">Create social posts to promote blog: Restaurant Insurance Cost (GL, Workers Comp...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">33d</td>
+        <td>Markology Social Team</td>
+        <td>2026-08-18</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Keen Capital</span>
-      <span class="client-meta">10 tasks &nbsp;·&nbsp; oldest 37d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>10 urgent</span>
-        
-        
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Keen-Capital">
+  <div class="client-card-header">
+    <div class="client-name">Keen Capital</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">11 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215271671586028" target="_blank">15X Citations</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-15</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270640001430" target="_blank">Internal Review of blog: Alternative Investments for High Net Worth Investors: W</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-06-09</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216253398745252" target="_blank">Keen Capital: Katie approves Q2 newsletter and requests it be sent</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-07-07</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216802872062874" target="_blank">Keen Capital: Katie requesting latest Keen Insight published to blog</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-28</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215788754400595" target="_blank">Keen Meta Ads: 30-day performance review + creative refresh decision</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-22</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215788490311661" target="_blank">Keen Meta Ads: Launch local HNW campaign (build campaign + ad sets + ads)</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-22</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215793930007042" target="_blank">Keen: Build dedicated /team/ index page</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-17</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270528222739" target="_blank">SEO Blog: Signs Your Financial Plan Needs an Update (And What to Do Next)</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-06-16</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215812976196462" target="_blank">Start meta retargeting ads</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-19</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213721018777556" target="_blank">SEO Blog: Where to Put Cash Right Now: Options for High Net Worth Investors</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 21d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-05-06</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1213814765843279" target="_blank">Review animated video before next step</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-03-30</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216802872062874" target="_blank">Keen Capital: Katie requesting latest Keen Insight published to blog</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-28</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216253398745252" target="_blank">Keen Capital: Katie approves Q2 newsletter and requests it be sent</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>writing@markology.io</td>
+        <td>2026-07-07</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215793930007042" target="_blank">Keen: Build dedicated /team/ index page</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-17</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215788754400595" target="_blank">Keen Meta Ads: 30-day performance review + creative refresh decision</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-22</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215271671586028" target="_blank">15X Citations</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-15</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270640001430" target="_blank">Internal Review of blog: Alternative Investments for High Net Worth Investors: W...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>writing@markology.io</td>
+        <td>2026-06-09</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270528222739" target="_blank">SEO Blog: Signs Your Financial Plan Needs an Update (And What to Do Next)</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>writing@markology.io</td>
+        <td>2026-06-16</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215812976196462" target="_blank">Start meta retargeting ads</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-19</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215788490311661" target="_blank">Keen Meta Ads: Launch local HNW campaign (build campaign + ad sets + ads)</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-22</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213721018777556" target="_blank">SEO Blog: Where to Put Cash Right Now: Options for High Net Worth Investors</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">21d</td>
+        <td>writing@markology.io</td>
+        <td>2026-05-06</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Specialized Accounting Services (SAS)</span>
-      <span class="client-meta">12 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>9 urgent</span>
-        
-        <span class='badge badge-good'>3 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Specialized-Accounti">
+  <div class="client-card-header">
+    <div class="client-name">Specialized Accounting Services (SAS)</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">9 urgent</span>
+      
+      <span class="stat-pill stat-new">3 new</span>
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216139830500704" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-07</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216139649986358" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-21</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216139851596917" target="_blank">SEO Blog: [BLOG NAME]</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-14</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216139830471768" target="_blank">A/B Manage Google Ads Campaign</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-13</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216139649986349" target="_blank">A/B Manage Google Ads Campaign</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-20</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216139844088889" target="_blank">A/B Manage Google Ads Campaign</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-27</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214363926195930" target="_blank">Design new business cards: images 1 and 2 from Canva, client-specified typeface,</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-01</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216464530232765" target="_blank">SEO - SAS - Build real structured-data graph (AccountingService/LocalBusiness + </a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-17</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216449485839456" target="_blank">SEO - SAS - On-page brand + hygiene cleanup (retire 'SAS CPAs' brand in titles/m</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-17</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217843707362885" target="_blank">SAS: Audit historical CC sends and document recurring annual campaigns</a>
-          </td>
-          <td><span class="badge badge-good">NEW 2d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-12-07</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217697334922269" target="_blank">SAS: Fix Google listing spelling of Specializes and remove CPAs designation</a>
-          </td>
-          <td><span class="badge badge-good">NEW 2d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-12-07</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217843746081422" target="_blank">SAS: Update Constant Contact sender domain to sas-acct.com</a>
-          </td>
-          <td><span class="badge badge-good">NEW 2d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-12-07</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1217843746081422" target="_blank">SAS: Update Constant Contact sender domain to sas-acct.com</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">2d</td>
+        <td>Markology Support Team</td>
+        <td>2026-12-07</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1217843707362885" target="_blank">SAS: Audit historical CC sends and document recurring annual campaigns</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">2d</td>
+        <td>Markology Support Team</td>
+        <td>2026-12-07</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1217697334922269" target="_blank">SAS: Fix Google listing spelling of Specializes and remove CPAs designation</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">2d</td>
+        <td>Markology Support Team</td>
+        <td>2026-12-07</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216139851596917" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-14</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216139649986358" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-21</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216139830500704" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-07</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214363926195930" target="_blank">Design new business cards: images 1 and 2 from Canva, client-specified typeface,...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-01</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216464530232765" target="_blank">SEO - SAS - Build real structured-data graph (AccountingService/LocalBusiness + ...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-17</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216139844088889" target="_blank">A/B Manage Google Ads Campaign</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-27</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216449485839456" target="_blank">SEO - SAS - On-page brand + hygiene cleanup (retire 'SAS CPAs' brand in titles/m...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-17</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216139649986349" target="_blank">A/B Manage Google Ads Campaign</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-20</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216139830471768" target="_blank">A/B Manage Google Ads Campaign</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-13</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Core Advisors</span>
-      <span class="client-meta">11 tasks &nbsp;·&nbsp; oldest 43d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>9 urgent</span>
-        
-        <span class='badge badge-good'>2 new</span>
-        <span class='badge badge-ghost'>1 ghost</span>
-      </div>
+</div><div class="client-card card-urgent" id="client-Core-Advisors">
+  <div class="client-card-header">
+    <div class="client-name">Core Advisors</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">9 urgent</span>
+      
+      <span class="stat-pill stat-new">2 new</span>
+      <span class="stat-pill stat-muted">oldest: 43d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1211074978455265" target="_blank">Review SEO Blog Post: Should You Use a 401(k) or a SIMPLE IRA for Your Dental Pr</a>
-          <div class="ghost-comment">Client: Thomas Gore (2026-05-07) — &ldquo;Made a few comments in doc&rdquo;</div></td>
-          <td><span class="badge badge-bad">GHOST 43d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-05-22</td>
-          <td class="text-muted" style="font-size:12px">Ghost Comment</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214572561224111" target="_blank">Core Advisors: Practice Valuation Hub expansion (state benchmarks + broker works</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-06</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215791064218406" target="_blank">Core Advisors: Re-author 'best dental financial advisors' blog as Core POV</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-12</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214572387500948" target="_blank">Core Advisors: Service page rewrite project (7 pages, SEO+LLM structure)</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-29</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215271777034275" target="_blank">Create June 2026 Google Ads Campaign</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-01</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215270836144941" target="_blank">Internal Review of blog: Dental Practice Cash Flow: Why Profit Doesn't Always Me</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-06-09</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214285639028292" target="_blank">SEO Blog: How Much Should Dentists Save for Retirement Each Year?</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-05-26</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214572790390067" target="_blank">[SEO] Build a dental practice acquisition content hub - preparing your practice </a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-29</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213975180834862" target="_blank">Integration from RightCapital into Excel or other platform to populate data and </a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 35d</span></td>
-          <td>Vita A</td>
-          <td>2026-05-28</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1218935757795552" target="_blank">SEO Blog: How To Sell a Dental Practice: A Step-by-Step Plan for Owners</a>
-          </td>
-          <td><span class="badge badge-good">NEW 1d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-10-05</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1218935517423444" target="_blank">Write Blog: How To Sell a Dental Practice: A Step-by-Step Plan for Owners</a>
-          </td>
-          <td><span class="badge badge-good">NEW 1d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-10-02</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1218935757795552" target="_blank">SEO Blog: How To Sell a Dental Practice: A Step-by-Step Plan for Owners</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">1d</td>
+        <td>writing@markology.io</td>
+        <td>2026-10-05</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1218935517423444" target="_blank">Write Blog: How To Sell a Dental Practice: A Step-by-Step Plan for Owners</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">1d</td>
+        <td>writing@markology.io</td>
+        <td>2026-10-02</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1211074978455265" target="_blank">Review SEO Blog Post: Should You Use a 401(k) or a SIMPLE IRA for Your Dental Pr...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">43d</td>
+        <td>writing@markology.io</td>
+        <td>2026-05-22</td>
+        <td><span class="type-pill">Tasks Needing Revision</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215791064218406" target="_blank">Core Advisors: Re-author 'best dental financial advisors' blog as Core POV</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-12</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215271777034275" target="_blank">Create June 2026 Google Ads Campaign</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-01</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270836144941" target="_blank">Internal Review of blog: Dental Practice Cash Flow: Why Profit Doesn't Always Me...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>writing@markology.io</td>
+        <td>2026-06-09</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214572790390067" target="_blank">[SEO] Build a dental practice acquisition content hub - preparing your practice ...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-29</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214572561224111" target="_blank">Core Advisors: Practice Valuation Hub expansion (state benchmarks + broker works...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-06</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214572387500948" target="_blank">Core Advisors: Service page rewrite project (7 pages, SEO+LLM structure)</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-29</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214285639028292" target="_blank">SEO Blog: How Much Should Dentists Save for Retirement Each Year?</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>writing@markology.io</td>
+        <td>2026-05-26</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213975180834862" target="_blank">Integration from RightCapital into Excel or other platform to populate data and ...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">35d</td>
+        <td>Vita A</td>
+        <td>2026-05-28</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Cherry Hill Advisory</span>
-      <span class="client-meta">6 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>6 urgent</span>
-        
-        
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Cherry-Hill-Advisory">
+  <div class="client-card-header">
+    <div class="client-name">Cherry Hill Advisory</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">6 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213471844376311" target="_blank">Website Updates - Cherry Hill Advisory</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-03-23</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216093647103363" target="_blank">Cherry Hill Advisory: Mike requesting blog SEO optimization and editing</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-01</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216086885634247" target="_blank">Cherry Hill Advisory: SEO optimize and edit submitted blog post</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-01</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213875021940541" target="_blank">Create FAQ Page (Main)</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 47d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214287071416968" target="_blank">SEO Blog: The Most Common Cybersecurity Control Failures Internal Audit Identifi</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 23d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-05-19</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214287109959285" target="_blank">SEO Blog: How to Audit AI Systems: A Practical Starting Point for Internal Audit</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 21d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-05-26</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1213471844376311" target="_blank">Website Updates - Cherry Hill Advisory</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-03-23</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216086885634247" target="_blank">Cherry Hill Advisory: SEO optimize and edit submitted blog post</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-01</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216093647103363" target="_blank">Cherry Hill Advisory: Mike requesting blog SEO optimization and editing</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-01</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213875021940541" target="_blank">Create FAQ Page (Main)</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">47d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214287071416968" target="_blank">SEO Blog: The Most Common Cybersecurity Control Failures Internal Audit Identifi...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">23d</td>
+        <td>writing@markology.io</td>
+        <td>2026-05-19</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214287109959285" target="_blank">SEO Blog: How to Audit AI Systems: A Practical Starting Point for Internal Audit...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">21d</td>
+        <td>writing@markology.io</td>
+        <td>2026-05-26</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Bookkeeping for Brokers (BFB)</span>
-      <span class="client-meta">4 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>4 urgent</span>
-        
-        
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Bookkeeping-for-Brok">
+  <div class="client-card-header">
+    <div class="client-name">Bookkeeping for Brokers (BFB)</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">4 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1212352228945499" target="_blank">Create /videos page and also a video post page</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214287544699513" target="_blank">Weekly SEO Blog #1</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-05</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214730518027332" target="_blank">Bookkeeping for Brokers (BFB): Run E-E-A-T audit + Markology-side dev sprint</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-03</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216192758183814" target="_blank">SEO Blog: 1099-NEC For Real Estate Brokerages: How To Pay Agents Without Trigger</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 34d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-07-21</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1214287544699513" target="_blank">Weekly SEO Blog #1</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-05</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1212352228945499" target="_blank">Create /videos page and also a video post page</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214730518027332" target="_blank">Bookkeeping for Brokers (BFB): Run E-E-A-T audit + Markology-side dev sprint</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-03</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216192758183814" target="_blank">SEO Blog: 1099-NEC For Real Estate Brokerages: How To Pay Agents Without Trigger...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">34d</td>
+        <td>writing@markology.io</td>
+        <td>2026-07-21</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">KB Financial Advisors</span>
-      <span class="client-meta">4 tasks &nbsp;·&nbsp; oldest 48d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>4 urgent</span>
-        
-        
-        <span class='badge badge-ghost'>1 ghost</span>
-      </div>
+</div><div class="client-card card-urgent" id="client-KB-Financial-Advisor">
+  <div class="client-card-header">
+    <div class="client-name">KB Financial Advisors</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">4 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 48d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214287110544339" target="_blank">SEO Blog: Should You Sell in a Tender Offer or Wait for the IPO?</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-05-19</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217999240033632" target="_blank">SEO Blog: Opportunity Zone Fund After an IPO: How to Defer Capital Gains for Tec</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 21d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-11-18</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214595916086485" target="_blank">FAANG company-specific equity guides (top 10 employers)</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 15d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-07-31</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214287068720416" target="_blank">Client Review of blog: Should You Sell in a Tender Offer or Wait for the IPO?</a>
-          <div class="ghost-comment">Client: landon@kbadvisors.com (2026-06-18) — &ldquo;need access to this Google doc&rdquo;</div></td>
-          <td><span class="badge badge-bad">GHOST 14d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Ghost Comment</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1214287110544339" target="_blank">SEO Blog: Should You Sell in a Tender Offer or Wait for the IPO?</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>writing@markology.io</td>
+        <td>2026-05-19</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1217999240033632" target="_blank">SEO Blog: Opportunity Zone Fund After an IPO: How to Defer Capital Gains for Tec...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">21d</td>
+        <td>writing@markology.io</td>
+        <td>2026-11-18</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214595916086485" target="_blank">FAANG company-specific equity guides (top 10 employers)</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">15d</td>
+        <td>writing@markology.io</td>
+        <td>2026-07-31</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214287068720416" target="_blank">Client Review of blog: Should You Sell in a Tender Offer or Wait for the IPO?</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">14d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Steven M. Ellard, CPA</span>
-      <span class="client-meta">4 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>3 urgent</span>
-        
-        <span class='badge badge-good'>1 new</span>
-        <span class='badge badge-ghost'>1 ghost</span>
-      </div>
+</div><div class="client-card card-urgent" id="client-TL;DR-Accounting">
+  <div class="client-card-header">
+    <div class="client-name">TL;DR Accounting</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">4 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214172249830340" target="_blank">Client Review of blog: Airbnb & VRBO Tax on Cape Cod: What Hosts Actually Owe</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215271699161300" target="_blank">Client review of blog post: How Much Does Payroll Cost for a Small Business on C</a>
-          <div class="ghost-comment">Client: Steve Ellard (2026-07-01) — &ldquo;My access is blocked&rdquo;</div></td>
-          <td><span class="badge badge-bad">GHOST 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Ghost Comment</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213105448669569" target="_blank">SEO Blog Post: How Much Should You Pay Yourself As a Business Owner?</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 37d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-03-09</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214153786392924" target="_blank">SEO Blog: Airbnb & VRBO Tax on Cape Cod: What Hosts Actually Owe</a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>writing@markology.io</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1215270836144636" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-01</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270676085128" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-15</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270640093955" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-22</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215270561189791" target="_blank">SEO Blog: [BLOG NAME]</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-08</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">BizBud</span>
-      <span class="client-meta">4 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>2 urgent</span>
-        <span class='badge badge-warn'>1 warning</span>
-        <span class='badge badge-good'>1 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Steven-M.-Ellard,-CP">
+  <div class="client-card-header">
+    <div class="client-name">Steven M. Ellard, CPA</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">3 urgent</span>
+      
+      <span class="stat-pill stat-new">1 new</span>
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213798815344827" target="_blank">Input blog into platform: LLC vs S Corp for Content Creators: What Actually Save</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213720758465266" target="_blank">Internal Review of blog: How Much Tax Do Content Creators Actually Pay?</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-04-25</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214247801330250" target="_blank">Create new landing page: International Taxes / Digital Nomad Taxes</a>
-          </td>
-          <td><span class="badge badge-warn">WARNING 7d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213141494249168" target="_blank">Create content from videos - ?</a>
-          </td>
-          <td><span class="badge badge-good">NEW 1d</span></td>
-          <td>Erin Cowan</td>
-          <td>2026-03-03</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1214153786392924" target="_blank">SEO Blog: Airbnb &amp; VRBO Tax on Cape Cod: What Hosts Actually Owe</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">0d</td>
+        <td>writing@markology.io</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214172249830340" target="_blank">Client Review of blog: Airbnb &amp; VRBO Tax on Cape Cod: What Hosts Actually Owe</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1215271699161300" target="_blank">Client review of blog post: How Much Does Payroll Cost for a Small Business on C...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213105448669569" target="_blank">SEO Blog Post: How Much Should You Pay Yourself As a Business Owner?</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>writing@markology.io</td>
+        <td>2026-03-09</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Traktion</span>
-      <span class="client-meta">4 tasks &nbsp;·&nbsp; oldest 48d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>2 urgent</span>
-        
-        <span class='badge badge-good'>2 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-BizBud">
+  <div class="client-card-header">
+    <div class="client-name">BizBud</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">2 urgent</span>
+      <span class="stat-pill stat-warning">1 warning</span>
+      <span class="stat-pill stat-new">1 new</span>
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1212560716737427" target="_blank">Create landing page - specifically on estimated taxes; s-corp; reasonable comp t</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217996046304724" target="_blank">Write Blog: How Therapists Can Forecast Income With Variable Session Counts</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 35d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-08-28</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217994468549398" target="_blank">Create September 2026 Google Ads Campaign</a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-12-09</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213528405236351" target="_blank">SEO Blog: What Is the Cost of Hiring a Therapist in a Group Practice?</a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-12-09</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1213141494249168" target="_blank">Create content from videos - ?</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">1d</td>
+        <td>Erin Cowan</td>
+        <td>2026-03-03</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214247801330250" target="_blank">Create new landing page: International Taxes / Digital Nomad Taxes</a></td>
+        <td><span class="badge badge-warning">WARNING</span></td>
+        <td class="num">7d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213720758465266" target="_blank">Internal Review of blog: How Much Tax Do Content Creators Actually Pay?</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-04-25</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213798815344827" target="_blank">Input blog into platform: LLC vs S Corp for Content Creators: What Actually Save...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">The Fitness CPA</span>
-      <span class="client-meta">2 tasks &nbsp;·&nbsp; oldest 48d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>2 urgent</span>
-        
-        
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-The-Fitness-CPA">
+  <div class="client-card-header">
+    <div class="client-name">The Fitness CPA</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">2 urgent</span>
+      
+      <span class="stat-pill stat-new">1 new</span>
+      <span class="stat-pill stat-muted">oldest: 48d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213964810245947" target="_blank">Create New Drip Funnels</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>—</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1212738464336701" target="_blank">Create New Drip Funnels</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-03-23</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1210154929870343" target="_blank">Add the email signature pic to this folder - Create folder for approved Eric hea...</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">0d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1212738464336701" target="_blank">Create New Drip Funnels</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>writing@markology.io</td>
+        <td>2026-03-23</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213964810245947" target="_blank">Create New Drip Funnels</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Unassigned</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">DESIGN TASKS <span class="badge-internal">internal queue</span></span>
-      <span class="client-meta">2 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>1 urgent</span>
-        
-        <span class='badge badge-good'>1 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Traktion">
+  <div class="client-card-header">
+    <div class="client-name">Traktion</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">2 urgent</span>
+      
+      <span class="stat-pill stat-new">1 new</span>
+      <span class="stat-pill stat-muted">oldest: 48d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215248555498994" target="_blank">Send final files today please!</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-06-05</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1210154929870343" target="_blank">Add the email signature pic to this folder - Create folder for approved Eric hea</a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1217994468549398" target="_blank">Create September 2026 Google Ads Campaign</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">0d</td>
+        <td>Markology Support Team</td>
+        <td>2026-12-09</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1212560716737427" target="_blank">Create landing page - specifically on estimated taxes; s-corp; reasonable comp t...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1217996046304724" target="_blank">Write Blog: How Therapists Can Forecast Income With Variable Session Counts</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">35d</td>
+        <td>writing@markology.io</td>
+        <td>2026-08-28</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Vast CFO</span>
-      <span class="client-meta">2 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>1 urgent</span>
-        
-        <span class='badge badge-good'>1 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Ashford-Sky">
+  <div class="client-card-header">
+    <div class="client-name">Ashford Sky</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">2 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 48d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213080623941720" target="_blank">Create landing page </a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216572746114178" target="_blank">review bios & photos</a>
-          </td>
-          <td><span class="badge badge-good">NEW 2d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed / Review</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1216224071071014" target="_blank">Run webinar for 23rd -</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1214797062429848" target="_blank">E-E-A-T Sprint P2: Build Out About/Team Page + Author Bylines on All Pages — Ash...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">37d</td>
+        <td>Unassigned</td>
+        <td>2026-06-14</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Elevated Tax</span>
-      <span class="client-meta">1 tasks &nbsp;·&nbsp; oldest 56d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>1 urgent</span>
-        
-        
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Vast-CFO">
+  <div class="client-card-header">
+    <div class="client-name">Vast CFO</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      <span class="stat-pill stat-new">1 new</span>
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213986575726243" target="_blank">URGENT! KB CPAs Links Broken - All (See below)</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 56d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-05-07</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1216572746114178" target="_blank">review bios &amp; photos</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">2d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213080623941720" target="_blank">Create landing page </a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">Virjee Consulting Dental</span>
-      <span class="client-meta">2 tasks &nbsp;·&nbsp; oldest 48d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>1 urgent</span>
-        
-        <span class='badge badge-good'>1 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Virjee-Consulting-De">
+  <div class="client-card-header">
+    <div class="client-name">Virjee Consulting Dental</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      <span class="stat-pill stat-new">1 new</span>
+      <span class="stat-pill stat-muted">oldest: 48d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1216642041208899" target="_blank">Virjee Consulting Dental: Add Google Ads metrics to Gecko dashboard</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 48d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-07-20</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1219404004541540" target="_blank">Virjee Consulting - Dental: Redesign Dental Consulting hub page with more real e</a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>—</td>
-          <td>2026-12-09</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1219404004541540" target="_blank">Virjee Consulting - Dental: Redesign Dental Consulting hub page with more real e...</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">-1d</td>
+        <td>Unassigned</td>
+        <td>2026-12-10</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1216642041208899" target="_blank">Virjee Consulting Dental: Add Google Ads metrics to Gecko dashboard</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-07-20</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator bad"></span>
-      <span class="client-name">WRITING TASKS <span class="badge-internal">internal queue</span></span>
-      <span class="client-meta">1 tasks &nbsp;·&nbsp; oldest 14d</span>
-      <div class="client-badges">
-        <span class='badge badge-bad'>1 urgent</span>
-        
-        
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-2026-National-Monthl">
+  <div class="client-card-header">
+    <div class="client-name">2026 National Monthly Work Template</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213532424419760" target="_blank">Write Blog: What Is the Cost of Hiring a Therapist in a Group Practice?</a>
-          </td>
-          <td><span class="badge badge-bad">URGENT 14d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-05-13</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1211833925462776" target="_blank">Create [MONTH] Google Ads Campaign</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator warn"></span>
-      <span class="client-name">Tarleton Estate Attorney</span>
-      <span class="client-meta">2 tasks &nbsp;·&nbsp; oldest 5d</span>
-      <div class="client-badges">
-        
-        <span class='badge badge-warn'>2 warning</span>
-        
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Cherry-Hill">
+  <div class="client-card-header">
+    <div class="client-name">Cherry Hill</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1215792290641021" target="_blank">Dev: Tarleton — Tyler location page build (third Texas market)</a>
-          </td>
-          <td><span class="badge badge-warn">WARNING 5d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-12-04</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1213365786636740" target="_blank">Replace chart in trusts vs. wills blog with new graphic (from Allan's email)</a>
-          </td>
-          <td><span class="badge badge-warn">WARNING 5d</span></td>
-          <td>Markology Support Team</td>
-          <td>2026-12-04</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1213546439239100" target="_blank">SEO Blog:  The Most Common Cybersecurity Control Failures Internal Audit Identif...</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-03-18</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator warn"></span>
-      <span class="client-name">Thompson Flaherty CPA</span>
-      <span class="client-meta">1 tasks &nbsp;·&nbsp; oldest 7d</span>
-      <div class="client-badges">
-        
-        <span class='badge badge-warn'>1 warning</span>
-        
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Elevated-Tax">
+  <div class="client-card-header">
+    <div class="client-name">Elevated Tax</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1214443315378472" target="_blank">Write blog post</a>
-          </td>
-          <td><span class="badge badge-warn">WARNING 7d</span></td>
-          <td>writing@markology.io</td>
-          <td>2026-12-02</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1213986575726243" target="_blank">URGENT! KB CPAs Links Broken - All (See below)</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-07</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator good"></span>
-      <span class="client-name">U-Nique Accounting</span>
-      <span class="client-meta">1 tasks &nbsp;·&nbsp; oldest 1d</span>
-      <div class="client-badges">
-        
-        
-        <span class='badge badge-good'>1 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-MedTax---Q1-2026-Con">
+  <div class="client-card-header">
+    <div class="client-name">MedTax - Q1 2026 Content Calendar</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 48d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1220395658376472" target="_blank">Video content calendar </a>
-          </td>
-          <td><span class="badge badge-good">NEW 1d</span></td>
-          <td>Matt Cianciarulo</td>
-          <td>2026-12-11</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1214287296966405" target="_blank">Video: TBD - May</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">48d</td>
+        <td>Markology Support Team</td>
+        <td>2026-05-29</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator good"></span>
-      <span class="client-name">ASSISTANT (KAREN) TASKS <span class="badge-internal">internal queue</span></span>
-      <span class="client-meta">2 tasks &nbsp;·&nbsp; oldest 0d</span>
-      <div class="client-badges">
-        
-        
-        <span class='badge badge-good'>2 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Q1-2026-Tarleton-Con">
+  <div class="client-card-header">
+    <div class="client-name">Q1 2026 Tarleton Content Calendar</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217105671838866" target="_blank">Input blog post into website: How To Plan For Cash Flow Swings In Your HVAC Busi</a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217105514949886" target="_blank">Input blog post into website: Job Costing for Plumbing Businesses: How to Know I</a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1212713236017760" target="_blank">SEO Blog Post: TBD </a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
-  <div class="client-card">
-    <div class="client-header">
-      <span class="indicator good"></span>
-      <span class="client-name">Adam Traywick</span>
-      <span class="client-meta">1 tasks &nbsp;·&nbsp; oldest 0d</span>
-      <div class="client-badges">
-        
-        
-        <span class='badge badge-good'>1 new</span>
-        
-      </div>
+</div><div class="client-card card-urgent" id="client-Specialized-Accounti">
+  <div class="client-card-header">
+    <div class="client-name">Specialized Accounting Services (SAS-CPAs)</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 21d</span>
     </div>
-    <table class="task-table">
-      <thead><tr>
-        <th>Task</th><th>Status</th><th>Assignee</th><th>Due</th><th>Type</th>
-      </tr></thead>
-      <tbody>
-        <tr>
-          <td><a href="https://app.asana.com/0/0/1217105516122740" target="_blank">Input blog post into website: S-Corp Election for Electrical Contractors: Salary</a>
-          </td>
-          <td><span class="badge badge-good">NEW 0d</span></td>
-          <td>Erin Cowan</td>
-          <td>—</td>
-          <td class="text-muted" style="font-size:12px">Edits Needed</td>
-        </tr></tbody>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1210987007395759" target="_blank">Review Biggby Coffee Convention - Emails</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">21d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+</div><div class="client-card card-urgent" id="client-The-Fitness-CPA---Q4">
+  <div class="client-card-header">
+    <div class="client-name">The Fitness CPA - Q4 Content Calendar</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 9d</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1209839358159149" target="_blank">SEO Blog Post: Part 3: Themes</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">9d</td>
+        <td>writing@markology.io</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+</div><div class="client-card card-urgent" id="client-Thompson-Flaherty">
+  <div class="client-card-header">
+    <div class="client-name">Thompson Flaherty</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1215248555498994" target="_blank">Send final files today please!</a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-06-05</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+</div><div class="client-card card-urgent" id="client-U-Nique-Accounting--">
+  <div class="client-card-header">
+    <div class="client-name">U-Nique Accounting - Q1 2026 Content Calendar</div>
+    <div class="client-meta">
+      <span class="stat-pill stat-urgent">1 urgent</span>
+      
+      
+      <span class="stat-pill stat-muted">oldest: 56d</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1213506011299372" target="_blank">SEO Blog:  How to Use Your Restaurant Tax Return to Plan for 2026 </a></td>
+        <td><span class="badge badge-urgent">URGENT</span></td>
+        <td class="num">56d</td>
+        <td>Markology Support Team</td>
+        <td>2026-04-02</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+</div><div class="client-card card-warning" id="client-Tarleton-Estate-Atto">
+  <div class="client-card-header">
+    <div class="client-name">Tarleton Estate Attorney</div>
+    <div class="client-meta">
+      
+      <span class="stat-pill stat-warning">2 warning</span>
+      
+      <span class="stat-pill stat-muted">oldest: 5d</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1215792290641021" target="_blank">Dev: Tarleton — Tyler location page build (third Texas market)</a></td>
+        <td><span class="badge badge-warning">WARNING</span></td>
+        <td class="num">5d</td>
+        <td>Markology Support Team</td>
+        <td>2026-12-04</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr><tr>
+        <td><a href="https://app.asana.com/0/0/1213365786636740" target="_blank">Replace chart in trusts vs. wills blog with new graphic (from Allan's email)</a></td>
+        <td><span class="badge badge-warning">WARNING</span></td>
+        <td class="num">5d</td>
+        <td>Markology Support Team</td>
+        <td>2026-12-04</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+</div><div class="client-card card-ok" id="client-Adam-Traywick">
+  <div class="client-card-header">
+    <div class="client-name">Adam Traywick</div>
+    <div class="client-meta">
+      
+      
+      <span class="stat-pill stat-new">1 new</span>
+      <span class="stat-pill stat-muted">oldest: -1d</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1217105516122740" target="_blank">Input blog post into website: S-Corp Election for Electrical Contractors: Salary...</a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">-1d</td>
+        <td>Erin Cowan</td>
+        <td>—</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+</div><div class="client-card card-warning" id="client-Thompson-Flaherty-CP">
+  <div class="client-card-header">
+    <div class="client-name">Thompson Flaherty CPA</div>
+    <div class="client-meta">
+      
+      <span class="stat-pill stat-warning">1 warning</span>
+      
+      <span class="stat-pill stat-muted">oldest: 7d</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1214443315378472" target="_blank">Write blog post</a></td>
+        <td><span class="badge badge-warning">WARNING</span></td>
+        <td class="num">7d</td>
+        <td>writing@markology.io</td>
+        <td>2026-12-02</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
+    </table>
+  </div>
+</div><div class="client-card card-ok" id="client-U-Nique-Accounting">
+  <div class="client-card-header">
+    <div class="client-name">U-Nique Accounting</div>
+    <div class="client-meta">
+      
+      
+      <span class="stat-pill stat-new">1 new</span>
+      <span class="stat-pill stat-muted">oldest: 1d</span>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th>Task</th><th>Status</th><th class="num">Stale</th><th>Assignee</th><th>Due</th><th>Type</th></tr></thead>
+      <tbody><tr>
+        <td><a href="https://app.asana.com/0/0/1220395658376472" target="_blank">Video content calendar </a></td>
+        <td><span class="badge badge-new">NEW</span></td>
+        <td class="num">1d</td>
+        <td>Matt Cianciarulo</td>
+        <td>2026-12-11</td>
+        <td><span class="type-pill">Edits Needed</span></td>
+      </tr></tbody>
     </table>
   </div>
 </div>
+  </div>
+</div>
 
-<footer>
-  Markology Client Feedback Watch &nbsp;·&nbsp; Updated daily at 8am Sydney / 22:00 UTC<br>
-  Run: 2026-12-09 22:10 UTC
-</footer>
+<div class="footer">
+  <p>Updated daily at 8am Sydney / 22:00 UTC &bull; Markology Client Feedback Watch</p>
+  <p style="margin-top:4px">Source: Asana workspace 1195948299032337 &bull; Tasks with Status=&ldquo;Edits Needed&rdquo; + Tasks Needing Revision sections</p>
+</div>
+
 </body>
 </html>
